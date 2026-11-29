@@ -59,6 +59,28 @@ so window lengths are compared only against our own rebuilt 2.56 s, never agains
 - The gravity and gyro filters run over the whole recording, so every window carries some past context at every
   length: the experiment varies the window length, not the total information available.
 
+## Where the slide numbers come from
+
+Every number on the temporal-window slides, and the file on GitHub it comes from (validation = 5-fold CV by subject
+on the 21 training subjects).
+
+| Slide | Number | Source |
+|---|---|---|
+| Why Look Beyond 2.56 s? | Transition medians 2.6–4.7 s; 88% longer than 2.56 s | `Why_Longer_Windows.ipynb` §1 |
+| Why Look Beyond 2.56 s? | Mirror pairs: LogReg 72% (68 of 94), SVM 75% (67 of 89) | `Why_Longer_Windows.ipynb` §2 |
+| Longer Windows | Timeline of one Stand-to-Lie row at 1.28–7.68 s | `Why_Longer_Windows.ipynb` §3 |
+| Can We Trust the Rebuilt Data? | Macro recall 0.840 vs 0.851, transitions 0.740 vs 0.771; 463 of 561 features R² ≥ 0.9, 16 not reproduced | `Why_Longer_Windows.ipynb` §4 |
+| Key Findings | Window contents at 7.68 s: 55.2% own, 41.3% neighbours; 36% of transition windows mostly neighbours | `Why_Longer_Windows.ipynb` §3 (`context_shares`) |
+| Key Findings | 4.5% transition rows, 23–90 windows per class, 21 + 9 people | `../data/rebuilt_windows/traditional_ml_561/` |
+| Key Findings | Gain chart: SVM 0.851 → 0.921 (transitions 0.754 → 0.887), 2.56 → 5.12 s | `../06_window_tuning/Window_Tuning_SVM.ipynb` §3; chart: `gain_figure.py` |
+| Key Findings | Gain chart: ConvGRU 0.861 → 0.934 (transitions 0.790 → 0.910), 2.56 s run 3b → 7.68 s run 2 | `../07_convgru/RESULTS.md`; chart: `gain_figure.py` |
+| Key Findings | Delay: a centred 7.68 s window looks 3.84 s ahead; Viterbi waits 2.56 s | `../06_window_tuning/Window_Tuning_SVM.ipynb` §3 (extra-delay column) |
+| Key Findings | SVM settings kept from 2.56 s; re-tuning per window changed ≤ 0.0075 | `../06_window_tuning/Window_Tuning_SVM.ipynb` §0, assumption 2 |
+| Key Findings | Compute: ConvGRU about 2–2.5 h on a Colab T4; one SVM fit 8.97 s | `../07_convgru/README.md`; `../02_baselines/SVM.ipynb` §10.1 |
+| Conclusion | Overlap: +0.070 window, +0.062 Viterbi, +0.084 both; Viterbi 5.12 vs 2.56 s not significant [−0.004, +0.042] | `../06_window_tuning/Window_Tuning_SVM.ipynb` §3.4 |
+| Conclusion | Best ConvGRU 0.957 validation, 0.954 test (dense windows + augmentation, 3 seeds) | `../07_convgru/RESULTS.md` |
+| Conclusion | Transitions found by duration: 0.90 under 2.5 s, 2 of 3 over 7.68 s; subject 16 about 21° off | `../07_convgru/RESULTS.md`, `2_ConvGRU_analysis.ipynb` §4b |
+
 ## Data citation
 
 Reyes-Ortiz, J.-L., Oneto, L., Samà, A., Parra, X., Anguita, D. Transition-Aware Human Activity Recognition Using

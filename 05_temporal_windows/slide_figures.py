@@ -156,6 +156,19 @@ def fig_timeline(row=EXAMPLE_ROW):
     return fig, dict(subject=int(r.subject_id), exp=int(r.exp), activity=r.activity, axis='xyz'[axis])
 
 
+# ---------- Key Findings: what a transition window contains ----------
+def context_shares():
+    """Mean share of each transition window that is its own label, neighbouring activities or unlabelled samples,
+    and the share of windows that are mostly neighbours (own label < 50%). Training transition rows, cov_* columns."""
+    rows = []
+    for w in ['1.28', '2.56', '5.12', '7.68']:
+        t = pd.read_csv(CSV / f'features561_{w}s_train.csv', usecols=range(11)).query('activity in @TRANSITIONS')
+        rows.append({'window (s)': float(w), 'own label': t.cov_own.mean(),
+                     'neighbouring activities': (t.cov_same_other + t.cov_different).mean(),
+                     'unlabelled': t.cov_unlabelled.mean(), 'mostly neighbours (own < 50%)': (t.cov_own < 0.5).mean()})
+    return pd.DataFrame(rows).set_index('window (s)')
+
+
 # ---------- slide 17: can we trust the rebuilt data? ----------
 def trust_scores():
     """Same model and folds on the official vs our rebuilt 2.56 s features (team settings: LogReg C=0.1, balanced)."""
