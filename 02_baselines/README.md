@@ -16,8 +16,10 @@ Owner:
 
 | File | What | Run |
 |---|---|---|
-| | | |
+| `RF_tuning.ipynb` | Random forest: baseline, random search (nested CV, then 5-fold CV), tuned vs default check, final model, test set, error analysis | about 30 min |
 
 ## Data
 
-(which files from `../data/` this folder uses: `raw/`, `initial_processing/` or `rebuilt_windows/`)
+`../data/initial_processing/hapt_train.csv` and `hapt_test.csv`. The manual pruning (`01_preprocessing_and_eda/Manual Prune Final.ipynb`)
+runs inside each CV fold as the first step of the model, so every fold chooses its columns from its own training
+subjects. On all 21 training subjects it keeps the same 356 columns as `../data/pruned/keep_cols.csv`.
