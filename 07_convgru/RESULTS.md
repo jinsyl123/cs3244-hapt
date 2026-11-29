@@ -2,7 +2,7 @@
 
 CS3244 project, ConvGRU part (CNN → bidirectional GRU on the raw sensor signals). Results as of 2026-11-29.
 
-- Training, tuning and controls: `1_ConvGRU_train_evaluate.ipynb` (trained on a Colab T4; the saved outputs are a re-run from the run cache, which reproduces every number)
+- Training, tuning and controls: `1_ConvGRU_train_evaluate.ipynb` (trained on a Colab T4; every number here is from that run. Re-running the notebook retrains every model, so expect small differences, about the seed-to-seed spread: see `README.md`)
 - Error analysis and explainability: `2_ConvGRU_analysis.ipynb` (run locally on CPU)
 - Saved predictions, tables and models: `results/`
 
@@ -471,4 +471,4 @@ All numbers below are for the 3-seed ensemble of run 1.
 | `results/controls_{oof,test}.csv` | predicted class of every run, side by side |
 | `results/convgru384_test_events.csv`, `timelines_run1.npz` | event-level results and 0.5 s timelines |
 | `results/models/*.pt` | run 1 (15 fold models + 3 final), runs 2, 4 and 5 (3 final each), 2z, 3, 3b; load with `torch.load(..., weights_only=True)` |
-| `results/runs/*.pkl` | cache of all 52 finished runs (178 MB, not in git: on the team Drive); re-running the notebook reloads them instead of retraining |
+| `results/runs/*.pkl` | not in git: written by the notebook as it trains, one file per finished run, so an interrupted run resumes |
