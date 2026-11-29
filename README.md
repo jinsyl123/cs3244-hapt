@@ -4,7 +4,7 @@ We classify 12 activities from the HAPT smartphone dataset: 6 basic activities a
 as Sit-to-Lie. Transitions are rare and short, so the work focuses on getting them right: baselines first, then
 sequence smoothing (Viterbi), a two-layer gate + specialist model, longer windows, and a ConvGRU on the raw signals.
 
-> Presentation video: `PG-##.mp4` · ConvGRU run cache (Drive): [link] · Slides: [link]
+> Presentation video: `PG-##.mp4` · ConvGRU run cache (Drive): [link] · Slides: [Canva](https://canva.link/p4v5w284j514vgv)
 
 ## Repository map
 
