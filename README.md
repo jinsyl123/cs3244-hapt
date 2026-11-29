@@ -38,11 +38,14 @@ of retraining (about 2 h on a GPU).
 - Reyes-Ortiz, J.-L., Oneto, L., Samà, A., Parra, X., Anguita, D. Transition-Aware Human Activity Recognition Using
   Smartphones. *Neurocomputing* 171 (2016) 754-767. Data: UCI Machine Learning Repository, [dataset 341](https://archive.ics.uci.edu/dataset/341/smartphone+based+recognition+of+human+activities+and+postural+transitions).
 - Ghate & Hemalatha (2023). A comprehensive comparison of machine learning approaches with hyper-parameter
-  tuning for smartphone sensor-based human activity recognition.
+  tuning for smartphone sensor-based human activity recognition. *Measurement: Sensors* 30, 100925.
+  [doi:10.1016/j.measen.2023.100925](https://doi.org/10.1016/j.measen.2023.100925)
 - Trinh & Ha (2022). An incorporation of deep temporal convolutional networks with hidden Markov models
-  post-processing for sensor-based human activity recognition.
+  post-processing for sensor-based human activity recognition. *SoICT 2022*, 96-102.
+  [doi:10.1145/3568562.3568610](https://doi.org/10.1145/3568562.3568610)
 - Mekruksavanich & Jitpattanakul (2021). Deep Convolutional Neural Network with RNNs for Complex Activity
-  Recognition Using Wrist-Worn Wearable Sensor Data.
+  Recognition Using Wrist-Worn Wearable Sensor Data. *Electronics* 10(14), 1685.
+  [doi:10.3390/electronics10141685](https://doi.org/10.3390/electronics10141685)
 
 ## Team
 
