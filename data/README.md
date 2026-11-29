@@ -6,11 +6,11 @@ All data used by the project. The raw data is the HAPT dataset from the UCI Mach
 | Folder | What | In git? |
 |---|---|---|
 | [`raw/`](raw) | The original HAPT dataset (UCI dataset 341), unchanged: raw recordings, official 561 features, labels | yes |
-| [`initial_processing/`](initial_processing) | `hapt_train.csv` (7,767 x 564) and `hapt_test.csv` (3,162 x 564): the official features as one CSV per split, made by [`01_preprocessing_and_eda/convert_data.ipynb`](../01_preprocessing_and_eda/convert_data.ipynb) | yes |
-| [`pruned/`](pruned) | `keep_cols.csv` (356 of 561 features), `excluded_cols_with_reasons.csv`, `hapt_train_pruned.csv`, made by [`01_preprocessing_and_eda/Manual Prune Final.ipynb`](../01_preprocessing_and_eda/Manual%20Prune%20Final.ipynb) | yes |
+| [`initial_processing/`](initial_processing) | `hapt_train.csv` (7,767 x 564) and `hapt_test.csv` (3,162 x 564): the official features as one CSV per split, made by [`01_preprocessing_and_eda/Convert_Data.ipynb`](../01_preprocessing_and_eda/Convert_Data.ipynb) | yes |
+| [`pruned/`](pruned) | `keep_cols.csv` (356 of 561 features), `excluded_cols_with_reasons.csv`, `hapt_train_pruned.csv`, made by [`01_preprocessing_and_eda/Manual_Pruning.ipynb`](../01_preprocessing_and_eda/Manual_Pruning.ipynb) | yes |
 | [`rebuilt_windows/`](rebuilt_windows) | The 561 features and raw-signal windows rebuilt at 1.28 / 2.56 / 5.12 / 7.68 s | `traditional_ml_561/` (the CSVs for 06) and `dataset_code/`: yes. `convgru/`, `convgru_causal/` (630 MB): no, Drive link or rebuild with `rebuilt_windows/dataset_code/` |
 
-To rebuild `initial_processing/`, run `01_preprocessing_and_eda/convert_data.ipynb` (a few seconds).
+To rebuild `initial_processing/`, run `01_preprocessing_and_eda/Convert_Data.ipynb` (a few seconds).
 
 ## Initial-processing CSV format
 

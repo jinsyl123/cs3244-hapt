@@ -17,8 +17,8 @@ Owner:
 
 | File | What | Run |
 |---|---|---|
-| `twolayerfinal.ipynb` | Flat 12-class LR vs two-layer LR (gate: 6 basic + "transition", then a transition specialist), 5-fold CV by subject, C tuned inside each fold | under a minute |
+| `Two_Layer.ipynb` (was `twolayerfinal`) | Flat 12-class LR vs two-layer LR (gate: 6 basic + "transition", then a transition specialist), 5-fold CV by subject, C tuned inside each fold | under a minute |
 
 ## Data
 
-`../data/pruned/hapt_train_pruned.csv` (the 356 columns kept by `01_preprocessing_and_eda/Manual Prune Final.ipynb`).
+`../data/pruned/hapt_train_pruned.csv` (the 356 columns kept by `01_preprocessing_and_eda/Manual_Pruning.ipynb`).

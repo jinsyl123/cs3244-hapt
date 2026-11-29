@@ -1,6 +1,6 @@
 # Pruned features
 
-Made by [`01_preprocessing_and_eda/Manual Prune Final.ipynb`](../../01_preprocessing_and_eda/Manual%20Prune%20Final.ipynb) from
+Made by [`01_preprocessing_and_eda/Manual_Pruning.ipynb`](../../01_preprocessing_and_eda/Manual_Pruning.ipynb) from
 `../initial_processing/hapt_train.csv`, using the training subjects only.
 
 | File | What |

@@ -17,7 +17,7 @@ Owner:
 
 | File | What | Run |
 |---|---|---|
-| `viterbi_svm_final.ipynb` | Viterbi / HMM smoothing over the final SVM's per-window probabilities: decoders tuned with nested CV, before/after per fold, test set | |
+| `Viterbi_SVM.ipynb` (was `viterbi_svm_final`) | Viterbi / HMM smoothing over the final SVM's per-window probabilities: decoders tuned with nested CV, before/after per fold, test set | |
 
 ## Data
 
