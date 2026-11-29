@@ -46,6 +46,10 @@ on a GPU).
 - **Primary metric:** macro recall over the 12 classes, reported with transition recall and per-class recall.
   Macro-F1 is secondary.
 - **Test set:** used once per final model, after all choices are fixed.
+- **Feature pruning (561 → 356 columns, `01_preprocessing_and_eda/`):** redone inside each CV fold, on that fold's
+  training subjects only. One exception: `04_two_layer` uses the fixed 356-column list chosen on all 21 training
+  subjects. Redoing it per fold lowers macro recall slightly (two-layer 0.8305 → 0.8243, flat LR
+  0.8463 → 0.8431), and flat LR still beats two-layer.
 
 ## Results
 
