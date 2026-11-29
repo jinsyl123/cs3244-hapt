@@ -20,7 +20,6 @@ Folders follow the order of the presentation. Each has its own `README.md`.
 | [`07_convgru/`](07_convgru) | ConvGRU (CNN → bidirectional GRU) on raw 7.68 s signal windows, with trained weights |
 | [`08_summary/`](08_summary) | Key Findings & Conclusion: the gain chart and where each number on those slides comes from |
 | [`data/`](data) | All data: raw HAPT, converted CSVs, pruned features, rebuilt window-length datasets (all in git) |
-| [`scripts/`](scripts) | `make_submission_zip.sh` builds `PG-02.zip` |
 
 ## Setup
 
