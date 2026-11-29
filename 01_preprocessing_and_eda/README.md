@@ -1,24 +1,9 @@
 # Preprocessing & EDA
 
-Data splits, class imbalance, boxplots, PCA, manual feature pruning.
+Turns the raw UCI files into CSVs, explores the data, and prunes the 561 features to 356.
 
-Owner: 
-
-## Before you commit
-- [ ] Notebook runs top to bottom from this folder (Restart & Run All) with outputs saved
-- [ ] Data paths are relative (no `/Users/...` or `C:\...`); say below where the data must be
-- [ ] Model choices use 5-fold CV grouped by subject on the training subjects; the test set is scored once
-- [ ] Reports macro recall (primary), transition recall and per-class recall
-- [ ] Hyperparameters were tuned, and the search grid is shown
-
-## Contents
-
-| File | What | Run |
-|---|---|---|
-| `Convert_Data.ipynb` | UCI txt files -> `data/initial_processing/hapt_train.csv`, `hapt_test.csv` | first, a few seconds |
-| `EDA.ipynb` | Dataset overview, class balance, feature-group EDA, PCA, overall findings | after Convert_Data, about 10 s |
-| `Manual_Pruning.ipynb` | 5 pruning steps (561 -> 356 columns), CV check that pruning loses no accuracy; writes `data/pruned/` | after Convert_Data, about 1.5 min |
-
-## Data
-
-Uses `../data/raw/hapt/` (the UCI files) and writes `../data/initial_processing/` (`hapt_train.csv`, `hapt_test.csv`) and `../data/pruned/`.
+| Notebook | What it does | Reads | Writes |
+|---|---|---|---|
+| [`Convert_Data.ipynb`](Convert_Data.ipynb) | Joins the official UCI text files into one CSV per split. Run first | [`data/raw/hapt/`](../data/raw/hapt) | [`hapt_train.csv`](../data/initial_processing/hapt_train.csv), [`hapt_test.csv`](../data/initial_processing/hapt_test.csv) |
+| [`EDA.ipynb`](EDA.ipynb) | Dataset overview, class imbalance, boxplots by feature group, PCA | [`hapt_train.csv`](../data/initial_processing/hapt_train.csv) | |
+| [`Manual_Pruning.ipynb`](Manual_Pruning.ipynb) | 5 pruning steps (561 → 356 columns) and a CV check that pruning loses no accuracy | [`hapt_train.csv`](../data/initial_processing/hapt_train.csv) | [`data/pruned/`](../data/pruned) (`keep_cols.csv`, `excluded_cols_with_reasons.csv`, `hapt_train_pruned.csv`) |
