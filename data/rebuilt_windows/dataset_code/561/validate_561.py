@@ -2,7 +2,7 @@
 
 Official values are min-max scaled to [-1, 1] with unpublished constants, so for each feature we fit
 official = a * ours + b on train folds 0-2 and score R^2 and residuals on held-out folds 3-4 (other subjects).
-Run from temporal_windows/:  ~/cs3244-env/bin/python dataset_code/561/validate_561.py [key=value ...]   (overrides hapt561.CFG)
+Run from the repo root (any folder works):  python data/rebuilt_windows/dataset_code/561/validate_561.py [key=value ...]   (overrides hapt561.CFG)
 """
 import sys
 import time

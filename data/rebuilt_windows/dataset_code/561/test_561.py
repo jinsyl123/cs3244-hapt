@@ -1,4 +1,4 @@
-"""Unit and consistency tests for hapt561.py. Run from temporal_windows/:  ~/cs3244-env/bin/python dataset_code/561/test_561.py"""
+"""Unit and consistency tests for hapt561.py. Run from the repo root (any folder works):  python data/rebuilt_windows/dataset_code/561/test_561.py"""
 import inspect
 import sys
 from pathlib import Path

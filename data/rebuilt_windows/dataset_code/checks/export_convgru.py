@@ -1,6 +1,6 @@
 """ConvGRU raw-window files at 1.28 / 2.56 / 5.12 / 7.68 s (same windows as traditional_ml_561), reloaded and verified.
 
-Run from temporal_windows/:  ~/cs3244-env/bin/python dataset_code/checks/export_convgru.py
+Run from the repo root (any folder works):  python data/rebuilt_windows/dataset_code/checks/export_convgru.py
 Output: data/rebuilt_windows/convgru/nn_{W}s_{train_dense,train_anchors,test_anchors}.npz
 """
 import sys
