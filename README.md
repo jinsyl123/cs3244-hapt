@@ -20,7 +20,7 @@ Folders follow the order of the presentation. Each folder is self-contained and 
 | [`05_temporal_context/`](05_temporal_context) | Temporal context | `neighbour_features/`: features from adjacent windows. `longer_windows/`: the 561 features rebuilt at 1.28 / 2.56 / 5.12 / 7.68 s (the datasets that 06 and 07 train on) |
 | [`06_window_tuning/`](06_window_tuning) | Traditional ML, different window lengths | SVM trained and tuned at each window length; which length is best |
 | [`07_convgru/`](07_convgru) | Deep learning | ConvGRU on raw signal windows at the best window length, tuning and explainability |
-| [`data/`](data) | n/a | Download script for the raw HAPT dataset (not stored in git) |
+| [`data/`](data) | n/a | `raw/hapt/`: the UCI HAPT download. `processed/`: `hapt_train.csv`, `hapt_test.csv` (see [`data/README.md`](data/README.md)) |
 | [`scripts/`](scripts) | n/a | `make_submission_zip.sh` builds `PG-##.zip` from this repo |
 
 ## Setup
@@ -28,7 +28,7 @@ Folders follow the order of the presentation. Each folder is self-contained and 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-bash data/get_hapt.sh                                   # raw HAPT into data/hapt/
+# data/raw/ and data/processed/ are already in the repo; data/README.md says how to rebuild them
 bash data/get_hapt.sh 05_temporal_context/longer_windows   # or into a folder that expects it next to its code
 ```
 

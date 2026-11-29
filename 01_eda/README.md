@@ -19,4 +19,4 @@ Owner:
 
 ## Data
 
-(where this folder expects the data, e.g. `bash ../data/get_hapt.sh` puts it in `data/hapt/`)
+(where this folder expects the data, e.g. `bash ../data/get_hapt.sh` puts it in `data/raw/hapt/`)
