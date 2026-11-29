@@ -1,9 +1,9 @@
-# Recognising postural transitions in smartphone activity data (CS3244, PG-##)
+# Recognising postural transitions in smartphone activity data (CS3244, PG-02)
 
 We classify 12 activities from the HAPT smartphone dataset: 6 basic activities and 6 short postural transitions such
 as Sit-to-Lie. Transitions are rare and short, so the work focuses on getting them right.
 
-> Presentation video: `PG-##.mp4` · ConvGRU run cache (Drive): [link] · Slides: [Canva](https://canva.link/p4v5w284j514vgv)
+> Presentation video: `PG-02.mp4` · ConvGRU run cache (Drive): [link] · Slides: [Canva](https://canva.link/p4v5w284j514vgv)
 
 ## Repository map
 
@@ -20,7 +20,7 @@ Folders follow the order of the presentation. Each has its own `README.md`.
 | [`07_convgru/`](07_convgru) | ConvGRU (CNN → bidirectional GRU) on raw 7.68 s signal windows, with trained weights |
 | [`08_summary/`](08_summary) | Key Findings & Conclusion: the gain chart and where each number on those slides comes from |
 | [`data/`](data) | All data: raw HAPT, converted CSVs, pruned features, rebuilt window-length datasets (all in git) |
-| [`scripts/`](scripts) | `make_submission_zip.sh` builds `PG-##.zip` |
+| [`scripts/`](scripts) | `make_submission_zip.sh` builds `PG-02.zip` |
 
 ## Setup
 
@@ -74,8 +74,8 @@ recall 0.9339 vs 0.9129 at 2.56 s).
 ## Submission (Canvas, due W15 Sunday 23:59)
 
 ```
-PG-##.mp4                              ← presentation video, 15 min max
-PG-##.zip
+PG-02.mp4                              ← presentation video, 15 min max
+PG-02.zip
 ├── README.pdf                         ← this README exported
 ├── Statement_of_Independent_Work.pdf  ← members and IDs, declaration, external code and AI tools, references
 └── source_code/                       ← this repo
