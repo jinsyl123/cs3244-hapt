@@ -1,14 +1,15 @@
 # Temporal context: does a longer window help?
 
 Code, data and evidence for the window-length experiments (1.28 / 2.56 / 5.12 / 7.68 s).
-The results of the experiments themselves are in the window-tuning notebook (`Window_Tuning_SVM.ipynb`, SVM) and the
-ConvGRU notebook, which sit in their own folders of the zip and load the data in `datasets/`.
+The results of the experiments themselves are in the window-tuning notebook ([`../window_tuning/`](../window_tuning), SVM)
+and the ConvGRU notebook ([`../../06_convgru/`](../../06_convgru)), which load the data in `datasets/`.
 
 ## Setup
 
-1. Download the HAPT dataset (UCI dataset 341) and unzip it **into this folder**, so this path exists:
+1. Download the HAPT dataset (UCI dataset 341) **into this folder**: from the repo root run
+   `bash data/get_hapt.sh 05_temporal_context/longer_windows`, so this path exists:
    `smartphone+based+recognition+of+human+activities+and+postural+transitions/RawData/`
-2. Python 3 with numpy, pandas, scipy, scikit-learn, matplotlib.
+2. `pip install -r requirements.txt` (repo root): numpy, pandas, scipy, scikit-learn, matplotlib.
 3. Run every command from this folder.
 
 ## Contents

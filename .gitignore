@@ -1,0 +1,30 @@
+# Data: never in git (download with data/get_hapt.sh, or from the Drive link in README.md)
+data/hapt/
+**/smartphone+based+recognition+of+human+activities+and+postural+transitions/
+*.zip
+**/datasets/
+*.npz
+*.npy
+*.pkl
+*.joblib
+*.pt
+*.h5
+
+# Submission build output and private files (student IDs)
+submission/
+dist/
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Local and AI context files stay outside the team repo
+CLAUDE.md
+.claude/
+_notes/
+
+# OS
+.DS_Store
+Thumbs.db
