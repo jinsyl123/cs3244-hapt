@@ -16,8 +16,8 @@ Owner:
 
 | File | What | Run |
 |---|---|---|
-| `LogReg.ipynb` (was `LogReg_final`) | Logistic regression: baseline, all 561 vs pruned columns, C tuned with nested CV, final model, test set, error analysis | |
-| `SVM.ipynb` (was `SVM_final`) | SVM: RBF vs linear, all 561 vs pruned vs PCA, C and gamma tuned with nested CV, final model, test set, error analysis | |
+| `LogReg.ipynb` | Logistic regression: baseline, all 561 vs pruned columns, C tuned with nested CV, final model, test set, error analysis | |
+| `SVM.ipynb` | SVM: RBF vs linear, all 561 vs pruned vs PCA, C and gamma tuned with nested CV, final model, test set, error analysis | |
 
 ## Data
 

@@ -17,7 +17,7 @@ Owner:
 
 | File | What | Run |
 |---|---|---|
-| `Two_Layer.ipynb` (was `twolayerfinal`) | Flat 12-class LR vs two-layer LR (gate: 6 basic + "transition", then a transition specialist), 5-fold CV by subject, C tuned inside each fold | under a minute |
+| `Two_Layer.ipynb` | Flat 12-class LR vs two-layer LR (gate: 6 basic + "transition", then a transition specialist), 5-fold CV by subject, C tuned inside each fold | under a minute |
 
 ## Data
 
