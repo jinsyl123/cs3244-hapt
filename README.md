@@ -3,7 +3,7 @@
 We classify 12 activities from the HAPT smartphone dataset: 6 basic activities and 6 short postural transitions such
 as Sit-to-Lie. Transitions are rare and short, so the work focuses on getting them right.
 
-> Presentation video: `PG-02.mp4` · ConvGRU run cache (Drive): [link] · Slides: [Canva](https://canva.link/p4v5w284j514vgv)
+> Presentation video: `PG-02.mp4` · Slides: [Canva](https://canva.link/p4v5w284j514vgv)
 
 ## Repository map
 
@@ -29,9 +29,10 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Run each notebook from its own folder. All data is already in [`data/`](data). The ConvGRU's run cache
-(`07_convgru/results/runs/`, 178 MB) is on Drive only: with it, the ConvGRU notebook runs in about a minute instead
-of retraining (about 2 h on a GPU).
+Run each notebook from its own folder. All data is already in [`data/`](data). The ConvGRU's trained weights are in
+git (`07_convgru/results/models/`), so its analysis notebook runs from them in about 2 minutes on a CPU. Re-running
+its training notebook retrains every model (about 2–2.5 h on a GPU), and the retrained numbers will differ slightly
+from the saved ones (see [`07_convgru/README.md`](07_convgru/README.md)).
 
 ## References
 

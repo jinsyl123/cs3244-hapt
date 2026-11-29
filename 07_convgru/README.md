@@ -20,6 +20,7 @@ Team metric: **macro recall** over the 12 classes. **CV** means 5-fold cross-val
 
 - **Context is the large effect.** From 2.56 s to 7.68 s, macro recall rises by about 0.09, most of it on the transitions (transition macro recall +0.15).
 - **7.68 s beats 5.12 s** by 0.02–0.04, mainly on the transitions.
+- **Against the SVM** on the same rows, signals and folds (validation, `06_window_tuning`): +0.05 at 7.68 s (run 2), level at 5.12 s (run 5), and about +0.01 at each model's best window (0.934 vs 0.9205), so not a clear win. See `RESULTS.md`, section 5 and conclusion 3.
 - Per-class recall, event-level scores, every seed and every run are in notebook 1 (sections 5–6) and `results/comparison.csv`.
 - The full write-up is **`RESULTS.md`**: setup, tuning, results, error analysis, explainability, conclusions.
 
@@ -27,23 +28,23 @@ Team metric: **macro recall** over the 12 classes. **CV** means 5-fold cross-val
 
 | File | What | Run |
 |---|---|---|
-| `1_ConvGRU_train_evaluate.ipynb` | data, model, training, tuning (search grid in section 4), main result (run 1), controls (runs 2, 2z, 3, 3b, 4, 5), test set, saving | with the run cache: about 1 min on CPU. Without it: retrains everything, about 2–2.5 h on a Colab T4 |
+| `1_ConvGRU_train_evaluate.ipynb` | data, model, training, tuning (search grid in section 4), main result (run 1), controls (runs 2, 2z, 3, 3b, 4, 5), test set, saving | retrains every model: about 2–2.5 h on a Colab T4 GPU, much longer on a CPU (see Data and re-running) |
 | `2_ConvGRU_analysis.ipynb` | error analysis (per class, transition duration, sitting vs standing, phone orientation, confidence, operating threshold) and explainability (permutation importance, context masking, PCA of the learned representation, Grad-CAM, LIME, tilt counterfactual) | about 2 min on CPU, from the saved weights |
 | `RESULTS.md` | the full write-up | |
 | `results/models/` | 30 trained models (`.pt`), see below | |
 | `results/*.csv`, `*.json`, `*.npz` | predictions per official row, tuning tables, chosen hyperparameters, run 1's 0.5 s timelines | |
-| `results/runs/` | **not in git:** the cache of all 52 trained runs (178 MB, from the team Drive) | |
+| `results/runs/` | **not in git:** written by notebook 1 as it trains, one file per finished run, so an interrupted Run all resumes | |
 
 Both notebooks are saved with their outputs.
 
 The prediction CSVs (`convgru384_*`, `run2_causal_*`, `run4_dense_5.12s_*`, `run5_causal_5.12s_*`; `oof` means CV out of fold) keep the official row order (`X_train.txt` / `X_test.txt`), with columns `row, subject_id, exp, centre, y_true, pred, p_1 … p_12`. They can be compared row by row with the traditional models, for example in a significance test.
 
-## Data
+## Data and re-running
 
 - **Raw HAPT dataset (required):** `data/raw/hapt/`. It is in the repo.
 - **Shared code:** the windows, the 5 subject folds and `scores()` come from `../data/rebuilt_windows/dataset_code/` (`window_features.get_nn_windows`). The causal signals of runs 2 and 5 come from `dataset_code/561/hapt561.py`. Every window is built from the raw recordings, so the exported datasets aren't needed.
 - **Exported datasets (optional):** when the team's datasets are in `data/rebuilt_windows/` (in the repo), notebook 1 checks that its windows are identical to `convgru/` and `convgru_causal/` there (channels 0–8). They are, on every row.
-- **Run cache (optional):** copy `results/runs/` from the team Drive into `results/` to re-run notebook 1 without retraining. Re-running from the cache reproduces every number exactly. Retraining on a GPU isn't bit-exact (cuDNN), so expect differences of about the seed-to-seed spread, around 0.005 in run 1's CV macro recall.
+- **Re-running notebook 1 retrains every model.** The saved outputs, `RESULTS.md` and the written conclusions come from our training run on a Colab T4, so retrained numbers will differ slightly from them: GPU kernels aren't bit-exact, so expect differences of about the seed-to-seed spread (std 0.003–0.007 in CV macro recall, 0.003–0.014 on test). The top tuning candidates tie within that noise, so a retrain can also pick a different, equally good setting. Notebook 2 needs no retraining: it runs from the saved weights in `results/models/`.
 
 **Colab:** put the repo in Google Drive and set `COLAB_FOLDER` in each notebook's first code cell to this folder (default `MyDrive/cs3244-hapt/07_convgru`). Choose a GPU runtime and Run all. Set `CONVGRU_SMOKE=1` for a 10-minute pre-flight run of the training code.
 
@@ -67,7 +68,7 @@ The prediction CSVs (`convgru384_*`, `run2_causal_*`, `run4_dense_5.12s_*`, `run
 | 2 | 7.68 s | official rows | causal (the 561 features' signals) | 3 | strict head-to-head with traditional ML: only the model differs |
 | 2z | 7.68 s | official rows | zero-phase | 1 | the effect of filtering (vs run 2) and of dense windows (vs run 1) |
 | 3, 3b | 2.56 s | dense / official rows | zero-phase | 1 | no context |
-| 4, 5 | 5.12 s | dense / official rows | zero-phase / causal | 3 | the window at which the traditional models score best |
+| 4, 5 | 5.12 s | dense / official rows | zero-phase / causal | 3 | the window at which the SVM scores best (`06_window_tuning`) |
 
 ## Saved weights
 
