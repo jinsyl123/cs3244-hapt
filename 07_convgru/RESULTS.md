@@ -26,6 +26,7 @@ CS3244 project, ConvGRU part (CNN → bidirectional GRU on the raw sensor signal
 **Key findings:**
 - **Context is the main effect.** Going from 2.56 s to 7.68 s adds about +0.09 macro recall and +0.15 transition macro recall.
 - **The ConvGRU is best at 7.68 s.** Macro recall rises 2.56 → 5.12 → 7.68 s, and 7.68 s beats 5.12 s by 0.02–0.04, mostly on the transitions.
+- **Against the SVM on the same rows, signals and folds** (validation only): ahead by 0.05 at 7.68 s, level at 5.12 s. At each model's best window the ConvGRU is about 0.01 ahead (0.934 vs 0.9205), which is not a clear win (section 5, conclusion 3).
 - **Hyperparameters matter little.** All 19 tuning settings score 0.937–0.963.
 - **The extra training data matters little.** Dense windows vs official rows only changes macro recall by about ±0.01.
 - **The filtering method doesn't matter.** Causal vs zero-phase signals shows no consistent difference.
@@ -239,7 +240,7 @@ The misses sit at both ends of the duration range. Over the test events, the ens
 | 3 | 2.56 s | zero-phase | dense windows | no-context score |
 | 3b | 2.56 s | zero-phase | official rows only | no-context score on the official rows |
 | 4 | 5.12 s | zero-phase | dense windows | run 1 at 5.12 s: the window curve 2.56 → 5.12 → 7.68 s |
-| **5** | 5.12 s | **causal** | official rows only | **strict head-to-head with traditional ML at 5.12 s**, the window at which they score best |
+| **5** | 5.12 s | **causal** | official rows only | **strict head-to-head with traditional ML at 5.12 s**, the window at which the SVM scores best (`06_window_tuning`) |
 
 Every run uses the setting tuned at 7.68 s with no re-tuning, the team folds, `scores()` and augmentation. Runs 1, 2, 4 and 5 have 3 seeds; the others seed 0 only.
 
@@ -258,8 +259,10 @@ Every run uses the setting tuned at 7.68 s with no re-tuning, the team folds, `s
 | 4: 5.12 s dense, 3-seed ensemble | 23,132 | 0.917 | 0.923 | 0.954 | 0.879 | 0.949 | 0.949 | 0.965 | 0.933 |
 | **5: 5.12 s rows, causal, seed 0** | **7,767 (352 transitions)** | **0.903** | **0.909** | **0.949** | **0.856** | **0.940** | **0.940** | **0.944** | **0.936** |
 | 5: 5.12 s rows, causal, 3-seed ensemble | 7,767 | 0.930 | 0.929 | 0.958 | 0.901 | 0.945 | 0.941 | 0.960 | 0.930 |
-| *Traditional ML, 5.12 s, 561 features (Jiakang)* | *7,767* | *pending* | | | | | | | |
-| *Traditional ML, 7.68 s, 561 features (Jiakang)* | *7,767* | *pending* | | | | | | | |
+| *SVM (RBF, 561 features), 5.12 s, before Viterbi: `06_window_tuning` §3, mean over the 5 folds* | *7,767 (352 transitions)* | *0.9200* | *0.9205* | – | *0.8864* | *not scored* | | | |
+| *SVM (RBF, 561 features), 7.68 s, before Viterbi: same source* | *7,767* | *0.8910* | *0.8862* | – | *0.8325* | *not scored* | | | |
+
+The SVM rows are the RBF SVM (C = 30, γ = 0.01) on the 561 features rebuilt at each window, with `06_window_tuning`'s nested CV (pruning and scaling redone inside each fold): the same 7,767 rows, causal signals and folds as runs 2 and 5. The numbers are as 06 prints them: the mean over the 5 folds, to 4 decimals. 06 does not report basic F1 and has no test score (it is validation only). The ConvGRU rows pool all out-of-fold rows instead. Pooled the same way with `scores()`, the SVM's cached predictions give 0.918 (5.12 s) and 0.881 (7.68 s) macro recall, so the aggregation does not change the comparison. With Viterbi (L = 2), the SVM reaches 0.9339 at 5.12 s and 0.9025 at 7.68 s.
 
 ### Transition and event detail
 
@@ -305,7 +308,7 @@ Test per-class recall (ensemble): every class is at least 0.927, except **STAND_
   - The result does not depend on our filtering choice.
 - **Against run 1:** run 1 is ahead in CV (ensemble 0.972 vs 0.953) and level on test (0.967 vs 0.970).
 - **Test is above CV for run 2** (all 3 seeds: 0.956–0.962 vs 0.927–0.940). Nothing was chosen on test, so this is subject-sampling noise from the 9 test people. Report both.
-- **For the team slide:** put run 2 next to traditional ML at 7.68 s, and run 5 next to traditional ML at 5.12 s (same 7,767 rows each), and report the training-set sizes. At 2.56 s, run 3b is the closest ConvGRU number, but it uses zero-phase signals; a causal 2.56 s run was not requested.
+- **Against the SVM at 7.68 s** (team table above; CV, before Viterbi): 0.8862 macro recall and 0.8222 transition macro recall, against 0.934 and 0.910 for run 2's seed mean. At 2.56 s, run 3b is the closest ConvGRU number, but it uses zero-phase signals; a causal 2.56 s run was not requested.
 
 ### Window length: 5.12 s vs 7.68 s (runs 4 and 5, 3 seeds each)
 
@@ -332,7 +335,7 @@ Transition macro recall (mean over 3 seeds):
   - The 5.12 → 7.68 s gain is 0.02–0.04 macro recall, several times the seed-to-seed std (0.003–0.014).
   - It holds for both training sets, in CV and on test.
 - **The shorter window costs mostly transitions.** Wrong-type transition rows on test rise from 6–9 (7.68 s ensembles) to 12 (both 5.12 s ensembles). That is what the masking experiment predicts (section 7) when less of the posture before and after the movement is in view.
-- **Why this can differ from traditional ML**, which scores best at 5.12 s:
+- **Why this differs from the SVM**, which scores best at 5.12 s (0.9205, against 0.8862 at 7.68 s):
   - The 561 features summarise the whole window, so extra neighbouring activity blurs them.
   - The ConvGRU keeps the time order and reads the posture before and after the movement.
 - **At 5.12 s, dense windows and official rows tie** (CV 0.916 both).
@@ -419,17 +422,22 @@ All numbers below are for the 3-seed ensemble of run 1.
 
 ## 8. Conclusions
 
-1. **The ConvGRU reaches 0.957 CV / 0.954 test macro recall** (single seeds; 0.972 / 0.967 for the 3-seed ensemble). It finds 95–98 % of transition events at about 1–6 false alarms per labelled hour.
+1. **The ConvGRU reaches 0.957 CV / 0.954 test macro recall** (mean of 3 seeds; 0.972 / 0.967 for the 3-seed ensemble). It finds 95–98 % of transition events at about 1–6 false alarms per labelled hour.
 2. **The gain comes from context.**
    - 2.56 s → 7.68 s gives +0.09 macro recall and +0.15 transition recall.
    - Masking shows the model uses the posture before and after each movement.
    - Hyperparameters, dense training windows and the filtering method each move the score by about 0.01.
-3. **On the traditional models' own rows and signals**, the ConvGRU scores (seed 0; 3-seed ensemble in brackets):
-   - **7.68 s (run 2):** 0.933 CV / 0.962 test (0.953 / 0.970)
-   - **5.12 s (run 5):** 0.909 / 0.940 (0.929 / 0.941)
+3. **Against the SVM on the same rows, signals and folds** (validation only; ConvGRU runs 2 and 5, mean ± std over 3 seeds; SVM from `06_window_tuning` §3, before Viterbi):
 
-   Any gap to traditional ML is therefore not due to our filtering or extra training windows. *The head-to-head awaits the traditional-ML numbers at 5.12 s and 7.68 s.*
-4. **The best window differs by model family.** The ConvGRU improves up to 7.68 s (0.02–0.04 over 5.12 s), while the traditional models peak at 5.12 s. Learned, order-aware features can use context that window-wide summary statistics blur.
+   | Window | ConvGRU macro recall (transitions) | SVM macro recall (transitions) | ConvGRU − SVM |
+   |---|---|---|---|
+   | 7.68 s | 0.934 ± 0.007 (0.910) | 0.8862 (0.8222) | +0.048 |
+   | 5.12 s | 0.916 ± 0.007 (0.882) | 0.9205 (0.8865) | −0.005 |
+
+   - Each at its best window, the ConvGRU is about 0.01 ahead (0.934 at 7.68 s vs 0.9205 at 5.12 s), about 2 seed std. With Viterbi smoothing (L = 2, which leans on HAPT's fixed activity order), the SVM reaches 0.934 at 5.12 s, level with the ConvGRU.
+   - So the ConvGRU is **not clearly better** than the SVM. What it adds is that it can use the longer window (conclusion 4).
+   - The rows, signals and folds are the same, so the gap is not due to our filtering or our extra training windows. The set-ups still differ: the ConvGRU uses augmentation and is averaged over 3 seeds; the SVM is one deterministic fit. The SVM has no test score; on test, runs 2 and 5 score 0.958 ± 0.003 and 0.928 ± 0.010.
+4. **The best window differs by model family.** The ConvGRU improves up to 7.68 s (0.02–0.04 over 5.12 s), while the SVM peaks at 5.12 s (0.9205 vs 0.8862 at 7.68 s). Learned, order-aware features can use context that window-wide summary statistics blur.
 5. **The remaining errors are understood:**
    - sitting vs standing (between-person posture)
    - the start or end posture of a transition out of view (very long events)

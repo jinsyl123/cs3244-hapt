@@ -20,6 +20,7 @@ Team metric: **macro recall** over the 12 classes. **CV** means 5-fold cross-val
 
 - **Context is the large effect.** From 2.56 s to 7.68 s, macro recall rises by about 0.09, most of it on the transitions (transition macro recall +0.15).
 - **7.68 s beats 5.12 s** by 0.02–0.04, mainly on the transitions.
+- **Against the SVM** on the same rows, signals and folds (validation, `06_window_tuning`): +0.05 at 7.68 s (run 2), level at 5.12 s (run 5), and about +0.01 at each model's best window (0.934 vs 0.9205), so not a clear win. See `RESULTS.md`, section 5 and conclusion 3.
 - Per-class recall, event-level scores, every seed and every run are in notebook 1 (sections 5–6) and `results/comparison.csv`.
 - The full write-up is **`RESULTS.md`**: setup, tuning, results, error analysis, explainability, conclusions.
 
@@ -67,7 +68,7 @@ The prediction CSVs (`convgru384_*`, `run2_causal_*`, `run4_dense_5.12s_*`, `run
 | 2 | 7.68 s | official rows | causal (the 561 features' signals) | 3 | strict head-to-head with traditional ML: only the model differs |
 | 2z | 7.68 s | official rows | zero-phase | 1 | the effect of filtering (vs run 2) and of dense windows (vs run 1) |
 | 3, 3b | 2.56 s | dense / official rows | zero-phase | 1 | no context |
-| 4, 5 | 5.12 s | dense / official rows | zero-phase / causal | 3 | the window at which the traditional models score best |
+| 4, 5 | 5.12 s | dense / official rows | zero-phase / causal | 3 | the window at which the SVM scores best (`06_window_tuning`) |
 
 ## Saved weights
 
