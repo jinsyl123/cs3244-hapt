@@ -1,6 +1,6 @@
 """get_nn_windows vs the ConvGRU notebook's own windowing code, run verbatim. Must be bit-identical.
 
-Run from temporal_windows/:  python dataset_code/checks/check_vs_convgru_notebook.py [path/to/Modelling_ConvGRU.ipynb]
+Run from the repo root (any folder works):  python data/rebuilt_windows/dataset_code/checks/check_vs_convgru_notebook.py [path/to/Modelling_ConvGRU.ipynb]
 (pass the path to Modelling_ConvGRU.ipynb)
 """
 import json
@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / 'dataset_code'))
 from window_features import NAMES as OUR_NAMES, get_nn_windows  # noqa: E402
 
 if len(sys.argv) < 2:
-    sys.exit('usage: python dataset_code/checks/check_vs_convgru_notebook.py path/to/Modelling_ConvGRU.ipynb')
+    sys.exit('usage: python data/rebuilt_windows/dataset_code/checks/check_vs_convgru_notebook.py path/to/Modelling_ConvGRU.ipynb')
 NB = Path(sys.argv[1])
 
 # ---- the notebook's constants and code cells (Step 1a, 1b, 2), executed as written; display() is a no-op ----

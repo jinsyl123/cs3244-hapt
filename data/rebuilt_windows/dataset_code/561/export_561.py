@@ -1,6 +1,6 @@
 """Recreated 561 features at 1.28 / 2.56 / 5.12 / 7.68 s for train and test, exported and re-verified.
 
-Run from temporal_windows/:  ~/cs3244-env/bin/python dataset_code/561/export_561.py
+Run from the repo root (any folder works):  python data/rebuilt_windows/dataset_code/561/export_561.py
 Output: data/rebuilt_windows/traditional_ml_561/ (repo root)
   features561_{W}s_{train,test}.csv   row_id, subject_id, fold, activity, exp, centre, padded,
                                       cov_own, cov_same_other, cov_different, cov_unlabelled, then 561 features
