@@ -4,7 +4,7 @@ We classify 12 activities from the HAPT smartphone dataset: 6 basic activities a
 as Sit-to-Lie. Transitions are rare and short, so the work focuses on getting them right: baselines first, then
 sequence smoothing (Viterbi), a two-layer gate + specialist model, longer windows, and a ConvGRU on the raw signals.
 
-> Presentation video: `PG-##.mp4` · Built datasets (Drive): [link] · Slides: [link]
+> Presentation video: `PG-##.mp4` · ConvGRU run cache (Drive): [link] · Slides: [link]
 
 ## Repository map
 
@@ -30,9 +30,8 @@ pip install -r requirements.txt
 # data/raw/ and data/initial_processing/ are already in the repo (see data/README.md)
 ```
 
-All data lives under [`data/`](data) (see its README). The 561-feature window-length datasets for traditional ML are
-in git (`data/rebuilt_windows/traditional_ml_561/`). The ConvGRU windows (`convgru/`, `convgru_causal/`, about 630 MB)
-are not: download them from the Drive link above into `data/rebuilt_windows/`, or rebuild them exactly with the scripts in
+All data lives under [`data/`](data) (see its README) and is in git, including the window-length datasets in
+`data/rebuilt_windows/` (561-feature CSVs and ConvGRU windows). They can also be rebuilt with the scripts in
 `data/rebuilt_windows/dataset_code/` (a few minutes).
 
 The ConvGRU's trained weights are in git (`07_convgru/results/models/`). Its run cache (`07_convgru/results/runs/`,

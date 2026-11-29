@@ -1,8 +1,5 @@
 # Data: data/raw/ (the UCI HAPT files) and data/initial_processing/ (the converted CSVs) are in git.
-# Of the rebuilt window-length datasets, traditional_ml_561/ (the CSVs 06 loads) is in git; the ConvGRU windows are
-# not (Drive link, or the rebuild scripts; see data/README.md).
-data/rebuilt_windows/convgru/
-data/rebuilt_windows/convgru_causal/
+# The rebuilt window-length datasets in data/rebuilt_windows/ are in git too (561 CSVs and ConvGRU .npz windows).
 data/*.zip
 **/smartphone+based+recognition+of+human+activities+and+postural+transitions/
 **/datasets/
@@ -17,6 +14,8 @@ data/*.zip
 # The run cache (07_convgru/results/runs/*.pkl, 178 MB) and smoke-test output stay out of git.
 !07_convgru/results/models/*.pt
 !07_convgru/results/timelines_run1.npz
+!data/rebuilt_windows/convgru/*.npz
+!data/rebuilt_windows/convgru_causal/*.npz
 07_convgru/results_smoke/
 
 # Submission build output and private files (student IDs)
