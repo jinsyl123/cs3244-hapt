@@ -30,8 +30,9 @@ pip install -r requirements.txt
 # data/raw/ and data/initial_processing/ are already in the repo (see data/README.md)
 ```
 
-All data lives under [`data/`](data) (see its README). The window-length datasets (about 950 MB) are not in git:
-download them from the Drive link above into `data/rebuilt_windows/`, or rebuild them exactly with the scripts in
+All data lives under [`data/`](data) (see its README). The 561-feature window-length datasets for traditional ML are
+in git (`data/rebuilt_windows/traditional_ml_561/`). The ConvGRU windows (`convgru/`, `convgru_causal/`, about 630 MB)
+are not: download them from the Drive link above into `data/rebuilt_windows/`, or rebuild them exactly with the scripts in
 `data/rebuilt_windows/dataset_code/` (a few minutes).
 
 The ConvGRU's trained weights are in git (`07_convgru/results/models/`). Its run cache (`07_convgru/results/runs/`,

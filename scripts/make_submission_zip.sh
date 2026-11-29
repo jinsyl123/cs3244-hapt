@@ -3,7 +3,7 @@
 #   bash scripts/make_submission_zip.sh <group number> [--with-data]
 # Needs submission/Statement_of_Independent_Work.pdf (kept out of git: it has student IDs).
 # README.pdf is generated from README.md with pandoc. --with-data also copies the built
-# window-length datasets from data/rebuilt_windows/ (about 950 MB).
+# ConvGRU windows from data/rebuilt_windows/ (about 630 MB; the 561 CSVs are already in git).
 set -euo pipefail
 
 GROUP="${1:?usage: make_submission_zip.sh <group number> [--with-data]}"

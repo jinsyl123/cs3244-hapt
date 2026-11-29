@@ -1,0 +1,80 @@
+{
+  "generator": "dataset_code/561/export_561.py",
+  "conventions": {
+    "filter": "causal",
+    "gyro_hp": 0.1,
+    "gyro_hp_order": 2,
+    "mad": "mean",
+    "fft_dc": false,
+    "grav_mag_copy": true,
+    "jerk": "diff",
+    "ddof": 0,
+    "entropy": "logenergy",
+    "hist_bins": 10,
+    "fft": "abs",
+    "skew_kurt": "spectrum",
+    "fisher": true
+  },
+  "window_shift_samples": -1,
+  "windows_s": [
+    1.28,
+    2.56,
+    5.12,
+    7.68
+  ],
+  "files": {
+    "features561_1.28s_train.csv": {
+      "rows": 7767,
+      "padded_rows": 0
+    },
+    "features561_2.56s_train.csv": {
+      "rows": 7767,
+      "padded_rows": 0
+    },
+    "features561_5.12s_train.csv": {
+      "rows": 7767,
+      "padded_rows": 0
+    },
+    "features561_7.68s_train.csv": {
+      "rows": 7767,
+      "padded_rows": 0
+    },
+    "features561_1.28s_test.csv": {
+      "rows": 3162,
+      "padded_rows": 0
+    },
+    "features561_2.56s_test.csv": {
+      "rows": 3162,
+      "padded_rows": 0
+    },
+    "features561_5.12s_test.csv": {
+      "rows": 3162,
+      "padded_rows": 0
+    },
+    "features561_7.68s_test.csv": {
+      "rows": 3162,
+      "padded_rows": 0
+    }
+  },
+  "column_roles": {
+    "features": "f001_... to f561_... (df.columns[11:]) - the ONLY model inputs",
+    "metadata_never_inputs": [
+      "row_id",
+      "exp",
+      "centre",
+      "padded"
+    ],
+    "analysis_only_leak_label": [
+      "cov_own",
+      "cov_same_other",
+      "cov_different",
+      "cov_unlabelled"
+    ],
+    "labels_and_folds": [
+      "activity",
+      "subject_id",
+      "fold"
+    ],
+    "note": "exp + centre alone give macro-F1 0.38 (fixed activity order); cov_* are computed from labels"
+  }
+}
