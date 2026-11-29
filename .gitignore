@@ -20,9 +20,8 @@ data/*.zip
 !06_window_tuning/Results/window_tuning/nested.pkl
 07_convgru/results_smoke/
 
-# Submission build output and private files (student IDs)
+# Private files (student IDs)
 submission/
-dist/
 
 # Python / Jupyter
 __pycache__/
