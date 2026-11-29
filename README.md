@@ -69,3 +69,24 @@ Test-set scores of each final model, copied from each folder's notebook.
 | Member | Main contribution | Folder |
 |---|---|---|
 | | | |
+
+## Submission (Canvas, due W15 Sunday 23:59)
+
+```
+PG-##.mp4                              ← presentation video, 15 min max
+PG-##.zip
+├── README.pdf                         ← this README exported: narrates the zip, links to cited works
+├── Statement_of_Independent_Work.pdf  ← see outline below
+└── source_code/                       ← this repo (01_eda … 07_convgru)
+```
+
+TEAMMATES peer ratings are submitted separately on TEAMMATES, not in the zip.
+
+### Statement of Independent Work (outline, TODO)
+
+Check the wording against the Appendix of the project brief.
+
+- **Members:** name and student ID of each member
+- **Declaration:** the work is our group's own; outside ideas, code and data are acknowledged
+- **External code and tools:** libraries, adapted code, generative AI tools and what they were used for
+- **References:** the dataset paper above plus every work cited in the video
