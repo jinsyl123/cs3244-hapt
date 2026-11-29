@@ -18,8 +18,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
 
 HERE = Path(__file__).resolve().parent
-HAPT = HERE / 'smartphone+based+recognition+of+human+activities+and+postural+transitions'
-CSV = HERE / 'datasets/traditional_ml_561'
+HAPT = HERE.parent / 'data/raw/hapt'                        # repo-root data/, see data/README.md
+CSV = HERE.parent / 'data/rebuilt_windows/traditional_ml_561'
 OUT = HERE / 'figures'
 FS, WINDOW = 50, 2.56
 NAMES = ['WALKING', 'WALKING_UPSTAIRS', 'WALKING_DOWNSTAIRS', 'SITTING', 'STANDING', 'LAYING',

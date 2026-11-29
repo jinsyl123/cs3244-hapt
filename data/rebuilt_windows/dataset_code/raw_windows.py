@@ -46,7 +46,10 @@ _B03, _A03 = butter(3, 0.3, fs=FS)
 
 
 def find_hapt(start=None):
-    """The HAPT folder next to this file, the working directory, or one of their parents."""
+    """The repo's data/raw/hapt/ (see paths.py); otherwise a HAPT folder next to this file, the working directory, or a parent."""
+    from paths import HAPT
+    if (HAPT / 'RawData').exists():
+        return HAPT
     for base in [Path(start or Path.cwd()), Path(__file__).resolve().parent]:
         for p in [base, *base.parents]:
             if (p / HAPT_DIR / 'RawData').exists():
