@@ -23,15 +23,40 @@ Folders follow the order of the presentation. Each has its own `README.md`.
 
 ## Setup
 
+Tested with Python 3.13.
+
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-lock.txt   # the exact versions we tested; requirements.txt lists minimum versions only
 ```
 
 Run each notebook from its own folder. All data is already in [`data/`](data). The ConvGRU's trained weights are in
 git (`07_convgru/results/models/`), so its analysis notebook runs from them in about 2 minutes on a CPU. Re-running
 its training notebook retrains every model (about 2–2.5 h on a GPU), and the retrained numbers will differ slightly
 from the saved ones (see [`07_convgru/README.md`](07_convgru/README.md)).
+
+### Versions and re-runs
+
+**The saved notebook outputs are the reference results;** every number on the slides comes from them. The notebooks
+were run on different machines during the project. A re-run on other library versions can differ slightly, usually in
+the third decimal, because solvers and multithreaded maths change between versions.
+
+| Notebook | Saved outputs from | Re-run check |
+|---|---|---|
+| 01 `Convert_Data` | Python 3.14.7 | output CSVs byte-identical |
+| 01 `EDA` | Python 3.13.15, the pinned versions | identical |
+| 01 `Manual_Pruning` | Python 3.14.7 | on newer libraries, 2 of the 10 CV-check rows move, by up to 0.008 |
+| 02 `LogReg` | Python 3.12.1 | on the pinned versions (12 min on 2 CPU cores): the final model is unchanged (C = 0.1, macro recall 0.8607, transitions 0.7824); exploratory cells move in the third decimal, and timings depend on the machine |
+| 02 `SVM` | Python 3.13, scikit-learn 1.9.1 | every text output identical to the earlier Python 3.12.1 run |
+| 02 `RF` | Python 3.12.1 | not re-run (about 1 h); static check only\* |
+| 03 `Viterbi_SVM` | Python 3.13, scikit-learn 1.9.1 | identical to the earlier Python 3.12.1 run; on the pinned versions (11 min on 2 CPU cores, before §6 error analysis was added) also identical, apart from the printed run times |
+| 04 `Two_Layer` | Python 3.14, scikit-learn 1.9.1 | identical |
+| 05 `Why_Longer_Windows` | Python 3.13.3 | on the pinned versions, 3 cells move in the third decimal (e.g. 68 → 67 mirror pairs); the saved outputs are kept |
+| 06 `Window_Tuning_SVM` | Python 3.13.13, numpy 2.5.2, pandas 3.0.5, scikit-learn 1.9.0 (printed in the notebook) | its saved run already used versions close to the pinned ones; by default it loads its cached nested CV (`RECOMPUTE = False`) |
+| 07 `1_ConvGRU_train_evaluate` | trained on a Colab T4 (Python 3.13.16, torch 2.14.1); outputs from the cached runs on a CPU (Python 3.14.6, torch 2.15.0) | re-running retrains every model; the numbers differ by about the seed-to-seed spread |
+| 07 `2_ConvGRU_analysis` | Python 3.14.6, torch 2.15.0 | identical, from the saved weights |
+
+\*Static check: the code uses no pandas, numpy, scikit-learn or matplotlib feature that the pinned versions removed.
 
 ## References
 
