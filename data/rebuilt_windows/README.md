@@ -99,5 +99,5 @@ Then the only differences between the two families are the model and its input (
   (`validate_561.py`, `agreement_2.56s.csv`), model check, 14 unit tests, `REPORT.md`.
 - `raw_windows.py`, `window_features.py`: window anchors, folds, `scores()`, and `get_nn_windows()` for the ConvGRU files.
 - `checks/`: tests for the ConvGRU windows, incl. the comparison against the ConvGRU notebook.
-- The raw HAPT data goes in `data/raw/` (`bash data/get_hapt.sh`); the exports write here. All paths are set in
+- The raw HAPT data goes in `data/raw/hapt/` (`bash data/get_hapt.sh`); the exports write here. All paths are set in
   `dataset_code/paths.py`, so the scripts run from any folder (see `05_temporal_windows/README.md`).

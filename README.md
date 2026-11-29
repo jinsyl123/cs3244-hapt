@@ -27,7 +27,7 @@ Folders follow the order of the presentation. Each folder is self-contained and 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-bash data/get_hapt.sh            # raw HAPT into data/raw/
+bash data/get_hapt.sh            # raw HAPT into data/raw/hapt/
 ```
 
 All data lives under [`data/`](data) (see its README). The window-length datasets (about 950 MB) are not in git:

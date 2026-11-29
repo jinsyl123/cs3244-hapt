@@ -7,7 +7,7 @@ window-tuning notebook ([`../06_window_tuning/`](../06_window_tuning), SVM) and 
 
 ## Setup
 
-1. Raw HAPT dataset (UCI dataset 341): from the repo root run `bash data/get_hapt.sh` (puts it in `data/raw/`).
+1. Raw HAPT dataset (UCI dataset 341): from the repo root run `bash data/get_hapt.sh` (puts it in `data/raw/hapt/`).
    Rebuilt datasets: download them into `data/rebuilt_windows/` (see the README there), or rebuild them below.
 2. `pip install -r requirements.txt` (repo root): numpy, pandas, scipy, scikit-learn, matplotlib.
 3. Run every command from this folder. All data paths are set in `dataset_code/paths.py`.
