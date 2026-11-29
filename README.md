@@ -13,7 +13,7 @@ Folders follow the order of the presentation. Each folder is self-contained and 
 
 | Folder | Presentation section | What it shows |
 |---|---|---|
-| [`01_eda/`](01_eda) | EDA & preprocessing | Data splits, class imbalance, boxplots, PCA, manual feature pruning |
+| [`01_preprocessing_and_eda/`](01_preprocessing_and_eda) | Preprocessing & EDA | Data splits, class imbalance, boxplots, PCA, manual feature pruning |
 | [`02_baselines/`](02_baselines) | Baseline models & results | Logistic regression, SVM, random forest: tuning, macro and per-class metrics, error analysis |
 | [`03_viterbi/`](03_viterbi) | Viterbi smoothing | HMM smoothing over the best baseline's predictions, before/after per subject fold |
 | [`04_two_layer/`](04_two_layer) | Two-layer architecture | Gate (basic vs transition) + specialist, compared with the best baseline |
@@ -77,7 +77,7 @@ PG-##.mp4                              ← presentation video, 15 min max
 PG-##.zip
 ├── README.pdf                         ← this README exported: narrates the zip, links to cited works
 ├── Statement_of_Independent_Work.pdf  ← see outline below
-└── source_code/                       ← this repo (01_eda … 07_convgru)
+└── source_code/                       ← this repo (01_preprocessing_and_eda … 07_convgru)
 ```
 
 TEAMMATES peer ratings are submitted separately on TEAMMATES, not in the zip.

@@ -10,11 +10,11 @@ data/
     └── hapt_test.csv    3,162 x 564 (9 test subjects)
 ```
 
-`initial_processing/` is made by [`01_eda/convert_data.ipynb`](../01_eda/convert_data.ipynb). Both folders are committed, so a fresh clone has everything. To rebuild from scratch:
+`initial_processing/` is made by [`01_preprocessing_and_eda/convert_data.ipynb`](../01_preprocessing_and_eda/convert_data.ipynb). Both folders are committed, so a fresh clone has everything. To rebuild from scratch:
 
 ```bash
 bash data/get_hapt.sh        # only if data/raw/hapt/ is missing
-# then run 01_eda/convert_data.ipynb (writes data/initial_processing/)
+# then run 01_preprocessing_and_eda/convert_data.ipynb (writes data/initial_processing/)
 ```
 
 ## Initial-processing CSV format

@@ -1,4 +1,4 @@
-# EDA & preprocessing
+# Preprocessing & EDA
 
 Data splits, class imbalance, boxplots, PCA, manual feature pruning.
 
