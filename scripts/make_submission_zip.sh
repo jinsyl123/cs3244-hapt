@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Build the Canvas zip PG-##.zip from the committed repo.
-#   bash scripts/make_submission_zip.sh <group number> [--with-data]
+# Build the Canvas zip PG-02.zip from the committed repo.
+#   bash scripts/make_submission_zip.sh [group number, default 02] [--with-data]
 # Needs submission/Statement_of_Independent_Work.pdf (kept out of git: it has student IDs).
 # README.pdf is generated from README.md with pandoc. All datasets are in git, so the zip already contains them;
 # --with-data is kept for compatibility and changes nothing.
 set -euo pipefail
 
-GROUP="${1:?usage: make_submission_zip.sh <group number> [--with-data]}"
+GROUP="${1:-02}"
 WITH_DATA="${2:-}"
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$REPO/dist/PG-$GROUP"
