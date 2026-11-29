@@ -62,9 +62,11 @@ Test-set scores of each final model, copied from each folder's notebook.
 | Random forest | | | `02_baselines/` |
 | Best baseline + Viterbi | | | `03_viterbi/` |
 | Two-layer | | | `04_two_layer/` |
-| Best window length (SVM) | | | `06_window_tuning/` |
 | ConvGRU, 7.68 s (seed 0 · 3-seed ensemble) | 0.938 · 0.967 | 0.915 · 0.954 | `07_convgru/` |
 | ConvGRU, 7.68 s, traditional ML's rows and signals (seed 0 · ensemble) | 0.962 · 0.970 | 0.945 · 0.962 | `07_convgru/` |
+
+Window length (`06_window_tuning/`) is chosen on validation only and has no test score: for SVM + Viterbi (L = 2),
+5.12 s is best, with nested-CV macro recall 0.9339 (0.9129 at 2.56 s).
 
 ## References
 
