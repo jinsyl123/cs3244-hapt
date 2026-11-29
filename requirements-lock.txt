@@ -1,0 +1,11 @@
+# Exact versions for Python 3.13: what a fresh install of requirements.txt resolved to on 2026-11-29.
+# 01 EDA, 02 LogReg, 03 Viterbi_SVM and 05 Why_Longer_Windows were re-run on exactly these (see README, Setup).
+#   pip install -r requirements-lock.txt
+numpy==2.5.5
+pandas==3.1.1
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
+jupyter==1.1.1
+torch==2.15.0
