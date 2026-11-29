@@ -2,10 +2,12 @@
 
 Each model is compared only with itself (same features, tuning and training; only the window changes), so no
 cross-family contest is implied. Plots fixed validation numbers only (no models are run):
-- SVM alone, 2.56 -> 5.12 s (its best window): Window_Tuning_SVM.ipynb section 3
+- SVM alone, 2.56 -> 5.12 s (its best window): ../06_window_tuning/Window_Tuning_SVM.ipynb section 3
   (macro recall 0.8505 -> 0.9205; transition macro recall 0.7543 -> 0.8865).
-- ConvGRU on the same 7,767 official rows, 2.56 -> 7.68 s (its best window): 1_ConvGRU_train_evaluate.ipynb,
-  run 3b (2.56 s, 1 seed) -> run 2 (7.68 s, mean of 3 seeds) (macro recall 0.861 -> 0.934; transitions 0.790 -> 0.910).
+- ConvGRU on the same 7,767 official rows, 2.56 -> 7.68 s (its best window): ../07_convgru/RESULTS.md,
+  run 3b (2.56 s, 1 seed, zero-phase) -> run 2 (7.68 s, causal, mean of 3 seeds) (macro recall 0.861 -> 0.934;
+  transitions 0.790 -> 0.910). The signals differ between the two runs; like for like (run 3b -> run 2z, both
+  zero-phase) the gain is larger (0.861 -> 0.949), so this bar is conservative.
 Run from this folder:  python gain_figure.py   ->  figures/fig_gain.png
 """
 import os

@@ -19,6 +19,7 @@ Folders follow the order of the presentation. Each folder is self-contained and 
 | [`05_temporal_windows/`](05_temporal_windows) | Longer windows | Why look beyond 2.56 s, and the code that rebuilds the 561 features and raw windows at 1.28 / 2.56 / 5.12 / 7.68 s (written to `data/rebuilt_windows/`, which 06 and 07 train on) |
 | [`06_window_tuning/`](06_window_tuning) | Traditional ML, different window lengths | SVM trained and tuned at each window length; which length is best |
 | [`07_convgru/`](07_convgru) | Deep learning | ConvGRU (CNN → bidirectional GRU) on raw 7.68 s signal windows: tuning, controls at 2.56 / 5.12 s and on traditional ML's rows and signals, error analysis and explainability, trained weights |
+| [`08_summary/`](08_summary) | Key Findings & Conclusion | The gain chart (each model vs its own 2.56 s window) and every number on the last two slides, with the file in 05, 06 or 07 it comes from |
 | [`data/`](data) | n/a | All data, in one place: `raw/` (HAPT), `initial_processing/` (`hapt_train.csv`, `hapt_test.csv`), `pruned/` (356 kept features), `rebuilt_windows/` (window-length datasets). `raw/`, `initial_processing/` and `pruned/` are in git |
 | [`scripts/`](scripts) | n/a | `make_submission_zip.sh` builds `PG-##.zip` from this repo |
 
