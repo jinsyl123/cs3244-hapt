@@ -1,7 +1,7 @@
 """ConvGRU raw-window files at 1.28 / 2.56 / 5.12 / 7.68 s (same windows as traditional_ml_561), reloaded and verified.
 
 Run from temporal_windows/:  ~/cs3244-env/bin/python dataset_code/checks/export_convgru.py
-Output: datasets/convgru/nn_{W}s_{train_dense,train_anchors,test_anchors}.npz
+Output: data/rebuilt_windows/convgru/nn_{W}s_{train_dense,train_anchors,test_anchors}.npz
 """
 import sys
 from pathlib import Path
@@ -12,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'dataset_code'))
 from window_features import PHASE1_VAL, get_nn_windows  # noqa: E402
 
-OUT = ROOT / 'datasets/convgru'
+from paths import HAPT, REBUILT  # noqa: E402
+OUT = REBUILT / 'convgru'
 OUT.mkdir(parents=True, exist_ok=True)
 FOLD_OF = {s: k for k, v in enumerate(PHASE1_VAL) for s in v}
-HAPT = ROOT / 'smartphone+based+recognition+of+human+activities+and+postural+transitions'
 
 files = {}
 for s in [1.28, 2.56, 5.12, 7.68]:

@@ -8,7 +8,7 @@ length varies**. Every file was reloaded and checked after writing, and both pip
 | `traditional_ml_561/` | `features561_{W}s_{train,test}.csv`, W = 1.28 / 2.56 / 5.12 / 7.68; `feature_spec_561.csv`; `manifest.json` | LogReg, SVM, RF, ... |
 | `convgru/` | `nn_{W}s_{train_dense,train_anchors,test_anchors}.npz`, W = 1.28 / 2.56 / 5.12 / 7.68 (same windows as traditional ML) | ConvGRU / any NN |
 | `convgru_causal/` | same files, but built from the **same signals as `traditional_ml_561/`** (20 channels) | ConvGRU, strict comparison with traditional ML |
-| `dataset_code/` | the code that made all three, plus tests and reports | reproducibility |
+| [`05_temporal_windows/dataset_code/`](../../05_temporal_windows/dataset_code) | the code that made all three, plus tests and reports | reproducibility |
 
 ## Shared by both
 
@@ -93,10 +93,11 @@ Then the only differences between the two families are the model and its input (
 - Differences from `convgru/`: causal (not zero-phase) filtering, so signals lag the labels slightly (as in the
   official features); gyro high-pass; windows 1 sample earlier. Augmentation is the model owner's choice: report it.
 
-## Code (`dataset_code/`)
+## Code (`05_temporal_windows/dataset_code/`)
 
 - `561/`: the 561 extractor (`hapt561.py`), generator (`export_561.py`), validation against the official values
   (`validate_561.py`, `agreement_2.56s.csv`), model check, 14 unit tests, `REPORT.md`.
 - `raw_windows.py`, `window_features.py`: window anchors, folds, `scores()`, and `get_nn_windows()` for the ConvGRU files.
 - `checks/`: tests for the ConvGRU windows, incl. the comparison against the ConvGRU notebook.
-- Run the scripts from the `temporal_windows/` folder, with the HAPT folder inside it (see `../README.md`).
+- The raw HAPT data goes in `data/raw/` (`bash data/get_hapt.sh`); the exports write here. All paths are set in
+  `dataset_code/paths.py`, so the scripts run from any folder (see `05_temporal_windows/README.md`).

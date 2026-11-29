@@ -8,6 +8,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'dataset_code'))
 sys.path.insert(0, str(ROOT / 'dataset_code/561'))
+from paths import HAPT  # noqa: E402
 import hapt561 as H  # noqa: E402
 
 results = []
@@ -28,7 +29,7 @@ def win_from(sig3, mag=None):
     return w
 
 
-names = [l.strip() for l in open(ROOT / 'smartphone+based+recognition+of+human+activities+and+postural+transitions/features.txt') if l.strip()]
+names = [l.strip() for l in open(HAPT / 'features.txt') if l.strip()]
 col = {}
 for i, n in enumerate(names):
     col.setdefault(n, []).append(i)

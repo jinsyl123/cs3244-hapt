@@ -1,7 +1,11 @@
-# Data: never in git (download with data/get_hapt.sh, or from the Drive link in README.md)
-data/hapt/
+# Data: the folders and their READMEs are in git, the data files are not
+# (get them with data/get_hapt.sh, the Drive link, or the rebuild scripts; see data/README.md)
+data/raw/*
+data/processed/*
+data/rebuilt_windows/*
+!data/*/README.md
+data/*.zip
 **/smartphone+based+recognition+of+human+activities+and+postural+transitions/
-*.zip
 **/datasets/
 *.npz
 *.npy

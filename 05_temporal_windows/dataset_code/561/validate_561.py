@@ -18,7 +18,7 @@ import hapt561 as H  # noqa: E402
 from raw_windows import load  # noqa: E402
 from window_features import PHASE1_VAL  # noqa: E402
 
-HAPT = ROOT / 'smartphone+based+recognition+of+human+activities+and+postural+transitions'
+from paths import HAPT  # noqa: E402
 OUT = ROOT / 'dataset_code/561'
 
 

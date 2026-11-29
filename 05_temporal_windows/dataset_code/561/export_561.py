@@ -1,7 +1,7 @@
 """Recreated 561 features at 1.28 / 2.56 / 5.12 / 7.68 s for train and test, exported and re-verified.
 
 Run from temporal_windows/:  ~/cs3244-env/bin/python dataset_code/561/export_561.py
-Output: datasets/traditional_ml_561/
+Output: data/rebuilt_windows/traditional_ml_561/ (repo root)
   features561_{W}s_{train,test}.csv   row_id, subject_id, fold, activity, exp, centre, padded,
                                       cov_own, cov_same_other, cov_different, cov_unlabelled, then 561 features
   feature_spec_561.csv                one row per feature: position, unique name, original name, signal, stat,
@@ -24,8 +24,8 @@ import hapt561 as H  # noqa: E402
 from raw_windows import NAMES, load  # noqa: E402
 from window_features import PHASE1_VAL  # noqa: E402
 
-HAPT = ROOT / 'smartphone+based+recognition+of+human+activities+and+postural+transitions'
-OUT = ROOT / 'datasets/traditional_ml_561'
+from paths import HAPT, REBUILT  # noqa: E402
+OUT = REBUILT / 'traditional_ml_561'
 SHIFT = -1
 COLUMN_ROLES = {'features': 'f001_... to f561_... (df.columns[11:]) - the ONLY model inputs', 'metadata_never_inputs': ['row_id', 'exp', 'centre', 'padded'], 'analysis_only_leak_label': ['cov_own', 'cov_same_other', 'cov_different', 'cov_unlabelled'], 'labels_and_folds': ['activity', 'subject_id', 'fold'], 'note': 'exp + centre alone give macro-F1 0.38 (fixed activity order); cov_* are computed from labels'}
 WINDOWS = {1.28: 64, 2.56: 128, 5.12: 256, 7.68: 384}

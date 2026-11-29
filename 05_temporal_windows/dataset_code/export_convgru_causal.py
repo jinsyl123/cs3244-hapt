@@ -3,7 +3,7 @@ hapt561.signals), cut at the same windows (shift -1), with all 20 signals the 56
 The model owner picks the channels.
 
 Run from temporal_windows/ or from this folder:  ~/cs3244-env/bin/python dataset_code/export_convgru_causal.py
-Output: datasets/convgru_causal/nn_{W}s_{train_dense,train_anchors,test_anchors}.npz
+Output: data/rebuilt_windows/convgru_causal/nn_{W}s_{train_dense,train_anchors,test_anchors}.npz
   X (n, 20, W) float32, y, subject_id, fold, exp, centre, channels  (same keys as convgru/)
   channels 0-8 = body acc xyz, gravity xyz, gyro xyz: the same 9 signals as convgru/, so X[:, :9] is a drop-in.
 
@@ -19,11 +19,11 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE / '561')]
 import hapt561 as H  # noqa: E402
-from raw_windows import NAMES, find_hapt, load  # noqa: E402
+from raw_windows import NAMES, load  # noqa: E402
+from paths import HAPT, REBUILT  # noqa: E402
 from window_features import PHASE1_VAL  # noqa: E402
 
-HAPT = find_hapt(HERE)
-DATA = HERE.parent / 'datasets'
+DATA = REBUILT
 OUT = DATA / 'convgru_causal'
 SHIFT = -1                                    # as traditional_ml_561 (manifest.json window_shift_samples)
 WINDOWS = {1.28: 64, 2.56: 128, 5.12: 256, 7.68: 384}

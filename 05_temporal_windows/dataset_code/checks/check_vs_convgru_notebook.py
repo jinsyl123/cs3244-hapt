@@ -21,7 +21,7 @@ if len(sys.argv) < 2:
 NB = Path(sys.argv[1])
 
 # ---- the notebook's constants and code cells (Step 1a, 1b, 2), executed as written; display() is a no-op ----
-RAW = ROOT / 'smartphone+based+recognition+of+human+activities+and+postural+transitions'
+from paths import HAPT as RAW  # noqa: E402
 FS, STEP = 50, 25
 TRAIN_SUBJECTS = [1, 3, 5, 6, 7, 8, 11, 14, 15, 16, 17, 19, 21, 22, 23, 25, 26, 27, 28, 29, 30]
 TEST_SUBJECTS = [2, 4, 9, 10, 12, 13, 18, 20, 24]

@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / 'dataset_code'))
 from raw_windows import features, NAMES  # noqa: E402
 from window_features import get_folds, get_nn_windows, get_window_features  # noqa: E402
 
-HAPT = ROOT / 'smartphone+based+recognition+of+human+activities+and+postural+transitions'
+from paths import HAPT  # noqa: E402
 results = []
 
 
