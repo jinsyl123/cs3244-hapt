@@ -8,7 +8,7 @@ length varies**. Every file was reloaded and checked after writing, and both pip
 | `traditional_ml_561/` | `features561_{W}s_{train,test}.csv`, W = 1.28 / 2.56 / 5.12 / 7.68; `feature_spec_561.csv`; `manifest.json` | LogReg, SVM, RF, ... |
 | `convgru/` | `nn_{W}s_{train_dense,train_anchors,test_anchors}.npz`, W = 1.28 / 2.56 / 5.12 / 7.68 (same windows as traditional ML) | ConvGRU / any NN |
 | `convgru_causal/` | same files, but built from the **same signals as `traditional_ml_561/`** (20 channels) | ConvGRU, strict comparison with traditional ML |
-| [`dataset_code/`](dataset_code) | the code that made all three, plus tests and reports (data files are not in git; the code is) | reproducibility |
+| [`dataset_code/`](dataset_code) | the code that made all three, plus tests and reports (in git, as is `traditional_ml_561/`; the ConvGRU `.npz` files are not) | reproducibility |
 
 ## Shared by both
 
