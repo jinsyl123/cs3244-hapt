@@ -17,8 +17,8 @@ Owner:
 
 | File | What | Run |
 |---|---|---|
-| `Viterbi_SVM.ipynb` | Viterbi / HMM smoothing over the final SVM's per-window probabilities: decoders tuned with nested CV, before/after per fold, test set | |
+| `Viterbi_SVM.ipynb` | Viterbi / HMM smoothing over the final SVM's per-window probabilities: decoders tuned with nested CV, before/after per fold | |
 
 ## Data
 
-`../data/initial_processing/hapt_train.csv` and `hapt_test.csv` (rows in time order within each subject).
+`../data/initial_processing/hapt_train.csv` (rows in time order within each subject; the test set is not used here).
