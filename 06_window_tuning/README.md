@@ -5,12 +5,12 @@ SVM results on the 561 features at 1.28 / 2.56 / 5.12 / 7.68 s. Loads `../data/r
 Owner: 
 
 ## Before you commit
-- [ ] Notebook runs top to bottom from this folder (Restart & Run All) with outputs saved
-- [ ] Data paths are relative (no `/Users/...` or `C:\...`); say below where the data must be
-- [ ] Model choices use 5-fold CV grouped by subject on the training subjects; the test set is scored once
-- [ ] Reports macro recall (primary), transition recall and per-class recall
-- [ ] Hyperparameters were tuned, and the search grid is shown
-- [ ] Compares every window length against the rebuilt 2.56 s, not the official file (see `../05_temporal_windows/README.md`)
+- [x] Notebook runs top to bottom from this folder (Restart & Run All) with outputs saved
+- [x] Data paths are relative (no `/Users/...` or `C:\...`); say below where the data must be
+- [x] Model choices use 5-fold CV grouped by subject on the training subjects; the test set is not used
+- [x] Reports macro recall (primary), transition recall and per-class recall
+- [x] Viterbi settings tuned at each window with nested CV (grid in the setup cell); SVM C and γ fixed from `../02_baselines/SVM.ipynb`
+- [x] Compares every window length against the rebuilt 2.56 s, not the official file (see `../05_temporal_windows/README.md`)
 
 ## Contents
 
