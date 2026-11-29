@@ -1,21 +1,14 @@
-# data/
+# Data
 
-```
-data/
-├── get_hapt.sh     downloads the UCI HAPT zip and unzips it into raw/hapt/
-├── raw/
-│   └── hapt/       the UCI download, unchanged (README.txt, features.txt, activity_labels.txt, Train/, Test/, RawData/)
-└── initial_processing/
-    ├── hapt_train.csv   7,767 x 564 (21 train subjects)
-    └── hapt_test.csv    3,162 x 564 (9 test subjects)
-```
+All data used by the project.
 
-`initial_processing/` is made by [`01_preprocessing_and_eda/convert_data.ipynb`](../01_preprocessing_and_eda/convert_data.ipynb). Both folders are committed, so a fresh clone has everything. To rebuild from scratch:
+| Folder | What | In git? |
+|---|---|---|
+| [`raw/`](raw) | The original HAPT dataset (UCI dataset 341), unchanged: raw recordings, official 561 features, labels | yes |
+| [`initial_processing/`](initial_processing) | `hapt_train.csv` (7,767 x 564) and `hapt_test.csv` (3,162 x 564): the official features as one CSV per split, made by [`01_preprocessing_and_eda/convert_data.ipynb`](../01_preprocessing_and_eda/convert_data.ipynb) | yes |
+| [`rebuilt_windows/`](rebuilt_windows) | The 561 features and raw-signal windows rebuilt at 1.28 / 2.56 / 5.12 / 7.68 s | no: Drive link, or rebuild with `rebuilt_windows/dataset_code/` (in git) |
 
-```bash
-bash data/get_hapt.sh        # only if data/raw/hapt/ is missing
-# then run 01_preprocessing_and_eda/convert_data.ipynb (writes data/initial_processing/)
-```
+To rebuild `initial_processing/`, run `01_preprocessing_and_eda/convert_data.ipynb` (a few seconds).
 
 ## Initial-processing CSV format
 
@@ -27,4 +20,5 @@ bash data/get_hapt.sh        # only if data/raw/hapt/ is missing
 - No preprocessing beyond joining the files: no scaling, dropping or deduplicating columns. The features are already
   min-max scaled to [-1, 1] by UCI.
 
-Source: Reyes-Ortiz et al., UCI Machine Learning Repository, dataset 341.
+Citation: Reyes-Ortiz, J.-L., Oneto, L., Samà, A., Parra, X., Anguita, D. Transition-Aware Human Activity Recognition
+Using Smartphones. *Neurocomputing* 171 (2016) 754-767.

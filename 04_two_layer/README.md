@@ -21,4 +21,4 @@ Owner:
 
 ## Data
 
-(where this folder expects the data, e.g. `bash ../data/get_hapt.sh` puts it in `data/raw/hapt/`)
+(which files from `../data/` this folder uses: `raw/`, `initial_processing/` or `rebuilt_windows/`)

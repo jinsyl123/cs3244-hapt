@@ -2,8 +2,7 @@
 
 We classify 12 activities from the HAPT smartphone dataset: 6 basic activities and 6 short postural transitions such
 as Sit-to-Lie. Transitions are rare and short, so the work focuses on getting them right: baselines first, then
-sequence smoothing (Viterbi), a two-layer gate + specialist model, more temporal context (neighbouring windows and
-longer windows), and a ConvGRU on the raw signals.
+sequence smoothing (Viterbi), a two-layer gate + specialist model, longer windows, and a ConvGRU on the raw signals.
 
 > Presentation video: `PG-##.mp4` · Built datasets (Drive): [link] · Slides: [link]
 
@@ -17,10 +16,10 @@ Folders follow the order of the presentation. Each folder is self-contained and 
 | [`02_baselines/`](02_baselines) | Baseline models & results | Logistic regression, SVM, random forest: tuning, macro and per-class metrics, error analysis |
 | [`03_viterbi/`](03_viterbi) | Viterbi smoothing | HMM smoothing over the best baseline's predictions, before/after per subject fold |
 | [`04_two_layer/`](04_two_layer) | Two-layer architecture | Gate (basic vs transition) + specialist, compared with the best baseline |
-| [`05_temporal_context/`](05_temporal_context) | Temporal context | `neighbour_features/`: features from adjacent windows. `longer_windows/`: the 561 features rebuilt at 1.28 / 2.56 / 5.12 / 7.68 s (the datasets that 06 and 07 train on) |
+| [`05_temporal_windows/`](05_temporal_windows) | Longer windows | Why look beyond 2.56 s, and the code that rebuilds the 561 features and raw windows at 1.28 / 2.56 / 5.12 / 7.68 s (written to `data/rebuilt_windows/`, which 06 and 07 train on) |
 | [`06_window_tuning/`](06_window_tuning) | Traditional ML, different window lengths | SVM trained and tuned at each window length; which length is best |
-| [`07_convgru/`](07_convgru) | Deep learning | ConvGRU on raw signal windows at the best window length, tuning and explainability |
-| [`data/`](data) | n/a | `raw/hapt/`: the UCI HAPT download. `initial_processing/`: `hapt_train.csv`, `hapt_test.csv` (see [`data/README.md`](data/README.md)) |
+| [`07_convgru/`](07_convgru) | Deep learning | ConvGRU (CNN → bidirectional GRU) on raw 7.68 s signal windows: tuning, controls at 2.56 / 5.12 s and on traditional ML's rows and signals, error analysis and explainability, trained weights |
+| [`data/`](data) | n/a | All data, in one place: `raw/` (HAPT), `initial_processing/` (`hapt_train.csv`, `hapt_test.csv`), `rebuilt_windows/` (window-length datasets). `raw/` and `initial_processing/` are in git |
 | [`scripts/`](scripts) | n/a | `make_submission_zip.sh` builds `PG-##.zip` from this repo |
 
 ## Setup
@@ -28,13 +27,16 @@ Folders follow the order of the presentation. Each folder is self-contained and 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-# data/raw/ and data/initial_processing/ are already in the repo; data/README.md says how to rebuild them
-bash data/get_hapt.sh 05_temporal_context/longer_windows   # or into a folder that expects it next to its code
+# data/raw/ and data/initial_processing/ are already in the repo (see data/README.md)
 ```
 
-Each folder's README says where it expects the data. The window-length datasets (about 950 MB) are not in git:
-download them from the Drive link above into `05_temporal_context/longer_windows/datasets/`, or rebuild them
-exactly with the scripts in that folder (a few minutes).
+All data lives under [`data/`](data) (see its README). The window-length datasets (about 950 MB) are not in git:
+download them from the Drive link above into `data/rebuilt_windows/`, or rebuild them exactly with the scripts in
+`data/rebuilt_windows/dataset_code/` (a few minutes).
+
+The ConvGRU's trained weights are in git (`07_convgru/results/models/`). Its run cache (`07_convgru/results/runs/`,
+178 MB) is not: copy it from Drive to re-run the ConvGRU notebook in about a minute instead of retraining (about 2 h
+on a GPU).
 
 ## Evaluation protocol (shared by every model)
 
@@ -56,7 +58,8 @@ Test-set scores of each final model, copied from each folder's notebook.
 | Best baseline + Viterbi | | | `03_viterbi/` |
 | Two-layer | | | `04_two_layer/` |
 | Best window length (SVM) | | | `06_window_tuning/` |
-| ConvGRU | | | `07_convgru/` |
+| ConvGRU, 7.68 s (seed 0 · 3-seed ensemble) | 0.938 · 0.967 | 0.915 · 0.954 | `07_convgru/` |
+| ConvGRU, 7.68 s, traditional ML's rows and signals (seed 0 · ensemble) | 0.962 · 0.970 | 0.945 · 0.962 | `07_convgru/` |
 
 ## References
 

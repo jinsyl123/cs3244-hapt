@@ -4,4 +4,4 @@ scipy>=1.13
 scikit-learn>=1.5
 matplotlib>=3.9
 jupyter
-# 07_convgru: add the deep learning framework and version the notebook uses
+torch>=2.14        # 07_convgru (tested: 2.14.1+cu130 on a Colab T4; 2.15.0 on CPU)

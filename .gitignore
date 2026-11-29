@@ -1,7 +1,10 @@
-# Data: raw HAPT (data/raw/) and the initial-processing CSVs (data/initial_processing/) are in git.
-# The download zip, copies next to code, and the built window-length datasets are not.
+# Data: data/raw/ (the UCI HAPT files) and data/initial_processing/ (the converted CSVs) are in git.
+# The rebuilt window-length datasets are not (Drive link, or the rebuild scripts; see data/README.md).
+data/rebuilt_windows/traditional_ml_561/
+data/rebuilt_windows/convgru/
+data/rebuilt_windows/convgru_causal/
+data/*.zip
 **/smartphone+based+recognition+of+human+activities+and+postural+transitions/
-*.zip
 **/datasets/
 *.npz
 *.npy
@@ -9,6 +12,12 @@
 *.joblib
 *.pt
 *.h5
+
+# 07_convgru: the trained weights and run 1's timelines are committed (15 MB; the analysis notebook needs them).
+# The run cache (07_convgru/results/runs/*.pkl, 178 MB) and smoke-test output stay out of git.
+!07_convgru/results/models/*.pt
+!07_convgru/results/timelines_run1.npz
+07_convgru/results_smoke/
 
 # Submission build output and private files (student IDs)
 submission/

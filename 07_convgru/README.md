@@ -1,25 +1,100 @@
 # ConvGRU
 
-ConvGRU on raw signal windows, trained on the best window length; tuning and explainability.
+A 1D CNN followed by a bidirectional GRU, on raw signal windows. It classifies the 12 HAPT classes (6 basic activities and 6 postural transitions) from the raw accelerometer and gyroscope signals. Each official 2.56 s row is seen with 7.68 s of context, centred on it. Includes tuning, controls, error analysis and explainability, plus the trained weights.
 
-Owner: 
+Owner:
 
-## Before you commit
-- [ ] Notebook runs top to bottom from this folder (Restart & Run All) with outputs saved
-- [ ] Data paths are relative (no `/Users/...` or `C:\...`); say below where the data must be
-- [ ] Model choices use 5-fold CV grouped by subject on the training subjects; the test set is scored once
-- [ ] Reports macro recall (primary), transition recall and per-class recall
-- [ ] Hyperparameters were tuned, and the search grid is shown
-- [ ] Channels, window length, folds and context scoring stated in this README
-- [ ] Loads `../05_temporal_context/longer_windows/datasets/convgru/` (or say which dataset)
-- [ ] Framework and version added to `requirements.txt`
+## Results
+
+Team metric: **macro recall** over the 12 classes. **CV** means 5-fold cross-validation by subject on the 21 training subjects (the team's fixed folds), scored out of fold. **Test** means the 9 test subjects (3,162 official rows), scored once with models retrained on all 21 training subjects. "Seed 0" is the single-seed number; "ensemble" averages 3 seeds.
+
+| Run | Window, training data, signals | Training windows | Macro recall CV / test | Macro-F1 CV / test | Transition macro recall test | Basic / transition macro-F1 test |
+|---|---|---|---|---|---|---|
+| **1** seed 0 | 7.68 s, dense windows, zero-phase | 23,116 | 0.960 / 0.938 | 0.952 / 0.938 | 0.915 | 0.963 / 0.913 |
+| **1** ensemble | | | **0.972 / 0.967** | 0.963 / 0.958 | 0.954 | 0.980 / 0.937 |
+| **2** seed 0 | 7.68 s, official rows, causal: the same rows and signals as traditional ML | 7,767 | 0.933 / 0.962 | 0.935 / 0.956 | 0.945 | 0.980 / 0.932 |
+| **2** ensemble | | | 0.953 / 0.970 | 0.958 / 0.968 | 0.962 | 0.980 / 0.956 |
+| **4** seed 0 | 5.12 s, dense windows, zero-phase | 23,132 | 0.919 / 0.933 | 0.907 / 0.926 | 0.913 | 0.952 / 0.899 |
+| **5** seed 0 | 5.12 s, official rows, causal | 7,767 | 0.909 / 0.940 | 0.903 / 0.940 | 0.938 | 0.944 / 0.936 |
+| 3 seed 0 | 2.56 s (no context), dense windows | 23,121 | 0.873 / 0.874 | 0.866 / 0.867 | 0.795 | 0.952 / 0.782 |
+
+- **Context is the large effect.** From 2.56 s to 7.68 s, macro recall rises by about 0.09, most of it on the transitions (transition macro recall +0.15).
+- **7.68 s beats 5.12 s** by 0.02–0.04, mainly on the transitions.
+- Per-class recall, event-level scores, every seed and every run are in notebook 1 (sections 5–6) and `results/comparison.csv`.
+- The full write-up is **`RESULTS.md`**: setup, tuning, results, error analysis, explainability, conclusions.
 
 ## Contents
 
 | File | What | Run |
 |---|---|---|
-| | | |
+| `1_ConvGRU_train_evaluate.ipynb` | data, model, training, tuning (search grid in section 4), main result (run 1), controls (runs 2, 2z, 3, 3b, 4, 5), test set, saving | with the run cache: about 1 min on CPU. Without it: retrains everything, about 2–2.5 h on a Colab T4 |
+| `2_ConvGRU_analysis.ipynb` | error analysis (per class, transition duration, sitting vs standing, phone orientation, confidence, operating threshold) and explainability (permutation importance, context masking, PCA of the learned representation, Grad-CAM, LIME, tilt counterfactual) | about 2 min on CPU, from the saved weights |
+| `RESULTS.md` | the full write-up | |
+| `results/models/` | 30 trained models (`.pt`), see below | |
+| `results/*.csv`, `*.json`, `*.npz` | predictions per official row, tuning tables, chosen hyperparameters, run 1's 0.5 s timelines | |
+| `results/runs/` | **not in git:** the cache of all 52 trained runs (178 MB, from the team Drive) | |
+
+Both notebooks are saved with their outputs.
+
+The prediction CSVs (`convgru384_*`, `run2_causal_*`, `run4_dense_5.12s_*`, `run5_causal_5.12s_*`; `oof` means CV out of fold) keep the official row order (`X_train.txt` / `X_test.txt`), with columns `row, subject_id, exp, centre, y_true, pred, p_1 … p_12`. They can be compared row by row with the traditional models, for example in a significance test.
 
 ## Data
 
-(where this folder expects the data, e.g. `bash ../data/get_hapt.sh` puts it in `data/raw/hapt/`)
+- **Raw HAPT dataset (required):** `data/raw/hapt/`. From the repo root, run `bash data/get_hapt.sh`.
+- **Shared code:** the windows, the 5 subject folds and `scores()` come from `../data/rebuilt_windows/dataset_code/` (`window_features.get_nn_windows`). The causal signals of runs 2 and 5 come from `dataset_code/561/hapt561.py`. Every window is built from the raw recordings, so the exported datasets aren't needed.
+- **Exported datasets (optional):** when the team's datasets are in `data/rebuilt_windows/` (from Drive), notebook 1 checks that its windows are identical to `convgru/` and `convgru_causal/` there (channels 0–8). They are, on every row.
+- **Run cache (optional):** copy `results/runs/` from the team Drive into `results/` to re-run notebook 1 without retraining. Re-running from the cache reproduces every number exactly. Retraining on a GPU isn't bit-exact (cuDNN), so expect differences of about the seed-to-seed spread, around 0.005 in run 1's CV macro recall.
+
+**Colab:** put the repo in Google Drive and set `COLAB_FOLDER` in each notebook's first code cell to this folder (default `MyDrive/cs3244-hapt/07_convgru`). Choose a GPU runtime and Run all. Set `CONVGRU_SMOKE=1` for a 10-minute pre-flight run of the training code.
+
+## Setup stated
+
+| | |
+|---|---|
+| **Channels** | 9 raw signals at 50 Hz: body acceleration xyz, gravity xyz, gyroscope xyz. Zero-phase filtered as in `raw_windows.py`, except runs 2 and 5, which use the 561 features' causal filtering |
+| **Window** | 7.68 s (384 samples), centred on each official row (3 official windows wide). Controls at 2.56 and 5.12 s |
+| **Training examples** | dense windows every 0.5 s within labelled segments (runs 1, 3, 4), or the official rows only (runs 2, 2z, 3b, 5). Always scored on the official rows |
+| **Folds** | the team's 5 fixed subject folds (`window_features.PHASE1_VAL`). Early stopping uses 3 inner-validation subjects drawn from the training folds, never the fold being scored |
+| **Context scoring** | the GRU runs over time steps inside one window, never across windows, so the scripted activity order can't leak in. Event scores use a 0.5 s timeline over whole recordings: transitions found, transitions named correctly, false alarms per labelled hour |
+| **Model** | 3 conv blocks (kernel 9; 32/64/64 channels; batch norm, ReLU; 2 max-pools) → BiGRU (64 per direction) → mean over steps → dropout 0.5 → 12 classes. 109,836 parameters |
+| **Training** | AdamW (lr 1e-3, weight decay 1e-3), batch 64, gradient clipping 1.0. Augmentation on training batches only: rotation up to 15°, amplitude × U(0.9, 1.1), time-warp × U(0.85, 1.15). Per-channel standardisation fitted on the fitting windows only |
+| **Tuning** | 7 stages, one hyperparameter group at a time (seed 0, 5 folds each; 19 distinct settings, all within 0.937–0.963 CV macro recall), chosen by CV macro recall with macro-F1 and false alarms per hour as guardrails. The 3 best were confirmed over 3 seeds. The test set was used for no choice |
+| **Final models** | retrained on all 21 training subjects for the median best epoch of the fold runs (14 for run 1), for each of 3 seeds |
+
+| Run | Window | Trained on | Signals | Seeds | Question |
+|---|---|---|---|---|---|
+| 1 | 7.68 s | dense windows | zero-phase | 3 | main result |
+| 2 | 7.68 s | official rows | causal (the 561 features' signals) | 3 | strict head-to-head with traditional ML: only the model differs |
+| 2z | 7.68 s | official rows | zero-phase | 1 | the effect of filtering (vs run 2) and of dense windows (vs run 1) |
+| 3, 3b | 2.56 s | dense / official rows | zero-phase | 1 | no context |
+| 4, 5 | 5.12 s | dense / official rows | zero-phase / causal | 3 | the window at which the traditional models score best |
+
+## Saved weights
+
+Each `.pt` file in `results/models/` holds the weights (`state`), the per-channel normalisation `mean` / `std` (fitted on training windows only) and the setting (`cfg`).
+
+| Files | Model |
+|---|---|
+| `run1_final_seed{0,1,2}.pt` | **the final model**: 7.68 s, trained on all 21 training subjects. The 3 seeds form the ensemble |
+| `run1_fold{0-4}_seed{0-2}.pt` | run 1's 15 CV models. Fold *f* never saw fold *f*'s held-out subjects, so these explain the out-of-fold predictions |
+| `run2_final_seed{0,1,2}.pt`, `run4_…`, `run5_…` | the 3-seed controls |
+| `run2z_final_seed0.pt`, `run3_final_seed0.pt`, `run3b_final_seed0.pt` | the single-seed controls |
+
+To predict, use the `ConvGRU` class and `load_model()` from the first code cell of notebook 2 (identical to notebook 1, section 2):
+```python
+from window_features import get_nn_windows                       # after notebook 2's first cell
+X, y, subjects, meta = get_nn_windows(7.68, 'test')               # official test rows: (3162, 9, 384) float32
+net, mean, std = load_model('results/models/run1_final_seed0.pt')
+prob = torch.softmax(net((torch.as_tensor(X) - mean) / std), 1)    # (3162, 12); column k is class k+1 (raw_windows.NAMES[k])
+```
+
+## Checklist
+
+- [x] Notebook runs top to bottom from this folder (Restart & Run All) with outputs saved
+- [x] Data paths are relative; data location stated above
+- [x] Model choices use 5-fold CV grouped by subject on the training subjects; the test set is scored once per final model
+- [x] Reports macro recall (primary), transition recall and per-class recall
+- [x] Hyperparameters were tuned, and the search grid is shown (notebook 1, section 4; `results/tuning_runs.csv`)
+- [x] Channels, window length, folds and context scoring stated in this README
+- [x] Dataset: windows built by `data/rebuilt_windows/dataset_code/`, identical to `data/rebuilt_windows/convgru/` and `convgru_causal/`
+- [x] Framework and version added to `requirements.txt` (torch ≥ 2.14)

@@ -19,4 +19,4 @@ Owner:
 
 ## Data
 
-Reads `data/raw/hapt/` (in the repo; `bash ../data/get_hapt.sh` re-downloads it) and writes `data/initial_processing/`.
+Uses `../data/raw/hapt/` (the UCI files) and writes `../data/initial_processing/` (`hapt_train.csv`, `hapt_test.csv`).
