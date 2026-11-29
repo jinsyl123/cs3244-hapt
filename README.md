@@ -30,6 +30,13 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-lock.txt   # the exact versions we tested; requirements.txt lists minimum versions only
 ```
 
+Or with [uv](https://docs.astral.sh/uv/), which also downloads Python 3.13 if you don't have it:
+
+```bash
+uv venv --python 3.13 && source .venv/bin/activate
+uv pip install -r requirements-lock.txt
+```
+
 Run each notebook from its own folder. All data is already in [`data/`](data). The ConvGRU's trained weights are in
 git (`07_convgru/results/models/`), so its analysis notebook runs from them in about 2 minutes on a CPU. Re-running
 its training notebook retrains every model (about 2–2.5 h on a GPU), and the retrained numbers will differ slightly
