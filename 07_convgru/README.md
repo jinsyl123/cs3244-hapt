@@ -2,8 +2,6 @@
 
 A 1D CNN followed by a bidirectional GRU, on raw signal windows. It classifies the 12 HAPT classes (6 basic activities and 6 postural transitions) from the raw accelerometer and gyroscope signals. Each official 2.56 s row is seen with 7.68 s of context, centred on it. Includes tuning, controls, error analysis and explainability, plus the trained weights.
 
-Owner:
-
 ## Results
 
 Team metric: **macro recall** over the 12 classes. **CV** means 5-fold cross-validation by subject on the 21 training subjects (the team's fixed folds), scored out of fold. **Test** means the 9 test subjects (3,162 official rows), scored once with models retrained on all 21 training subjects. "Seed 0" is the single-seed number; "ensemble" averages 3 seeds.
