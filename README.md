@@ -46,21 +46,3 @@ of retraining (about 2 h on a GPU).
 - Mekruksavanich & Jitpattanakul (2021). Deep Convolutional Neural Network with RNNs for Complex Activity
   Recognition Using Wrist-Worn Wearable Sensor Data. *Electronics* 10(14), 1685.
   [doi:10.3390/electronics10141685](https://doi.org/10.3390/electronics10141685)
-
-## Team
-
-| Member | Main contribution | Folder |
-|---|---|---|
-| | | |
-
-## Submission (Canvas, due W15 Sunday 23:59)
-
-```
-PG-02.mp4                              ← presentation video, 15 min max
-PG-02.zip
-├── README.pdf                         ← this README exported
-├── Statement_of_Independent_Work.pdf  ← members and IDs, declaration, external code and AI tools, references
-└── source_code/                       ← this repo
-```
-
-TEAMMATES peer ratings are submitted separately on TEAMMATES.
