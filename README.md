@@ -32,7 +32,7 @@ bash data/get_hapt.sh            # raw HAPT into data/raw/hapt/
 
 All data lives under [`data/`](data) (see its README). The window-length datasets (about 950 MB) are not in git:
 download them from the Drive link above into `data/rebuilt_windows/`, or rebuild them exactly with the scripts in
-`05_temporal_windows/dataset_code/` (a few minutes).
+`data/rebuilt_windows/dataset_code/` (a few minutes).
 
 The ConvGRU's trained weights are in git (`07_convgru/results/models/`). Its run cache (`07_convgru/results/runs/`,
 178 MB) is not: copy it from Drive to re-run the ConvGRU notebook in about a minute instead of retraining (about 2 h

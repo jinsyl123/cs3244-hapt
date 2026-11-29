@@ -2,8 +2,10 @@
 # (get them with data/get_hapt.sh, the Drive link, or the rebuild scripts; see data/README.md)
 data/raw/*
 data/processed/*
-data/rebuilt_windows/*
 !data/*/README.md
+data/rebuilt_windows/traditional_ml_561/
+data/rebuilt_windows/convgru/
+data/rebuilt_windows/convgru_causal/
 data/*.zip
 **/smartphone+based+recognition+of+human+activities+and+postural+transitions/
 **/datasets/

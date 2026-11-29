@@ -1,16 +1,16 @@
 # Temporal context: does a longer window help?
 
-Code and evidence for the window-length experiments (1.28 / 2.56 / 5.12 / 7.68 s). The data this code builds is in
-[`../data/rebuilt_windows/`](../data/rebuilt_windows). The results of the experiments themselves are in the
-window-tuning notebook ([`../06_window_tuning/`](../06_window_tuning), SVM) and the ConvGRU notebooks
-([`../07_convgru/`](../07_convgru)), which use that data and the code in `dataset_code/`.
+Evidence and slide figures for the window-length experiments (1.28 / 2.56 / 5.12 / 7.68 s). The rebuilt datasets
+and the code that builds them are in [`../data/rebuilt_windows/`](../data/rebuilt_windows). The results of the
+experiments themselves are in the window-tuning notebook ([`../06_window_tuning/`](../06_window_tuning), SVM) and the
+ConvGRU notebooks ([`../07_convgru/`](../07_convgru)).
 
 ## Setup
 
 1. Raw HAPT dataset (UCI dataset 341): from the repo root run `bash data/get_hapt.sh` (puts it in `data/raw/hapt/`).
-   Rebuilt datasets: download them into `data/rebuilt_windows/` (see the README there), or rebuild them below.
+   Rebuilt datasets: download them into `data/rebuilt_windows/`, or rebuild them (see the README there).
 2. `pip install -r requirements.txt` (repo root): numpy, pandas, scipy, scikit-learn, matplotlib.
-3. Run every command from this folder. All data paths are set in `dataset_code/paths.py`.
+3. Run every command from this folder.
 
 ## Contents
 
@@ -22,7 +22,7 @@ window-tuning notebook ([`../06_window_tuning/`](../06_window_tuning), SVM) and 
 | `figures/` | The slide figures (`fig15_durations`, `fig16_timeline`, `fig17_model_score`, `fig17_agreement`, `fig_gain`) | written by `slide_figures.py` |
 | `../data/rebuilt_windows/traditional_ml_561/` | **Data:** the 561 features at 1.28 / 2.56 / 5.12 / 7.68 s, train and test. `feature_spec_561.csv` lists every feature and how closely it matches the official one; `manifest.json` gives the settings and row counts | load directly, see below |
 | `../data/rebuilt_windows/convgru/`, `convgru_causal/` | **Data:** raw-signal windows for the ConvGRU at the same 4 lengths. `convgru/` is filtered as in `Modelling_ConvGRU.ipynb` (9 signals); `convgru_causal/` is filtered like the 561 features (20 signals; the first 9 match `convgru/`) | `np.load`, see `../data/rebuilt_windows/README.md` |
-| `dataset_code/` | Builds the window-length datasets from the raw recordings. How to use the datasets: `../data/rebuilt_windows/README.md` | see below |
+| `../data/rebuilt_windows/dataset_code/` | Builds the window-length datasets from the raw recordings: how to rebuild them is in `../data/rebuilt_windows/README.md` | see there |
 
 ### Loading the data
 
@@ -33,22 +33,6 @@ X, y, fold = df.iloc[:, 11:], df['activity'], df['fold']   # model inputs = the 
 ```
 
 The first 11 columns are metadata. The `cov_*` columns are computed from the labels, so never use them as inputs.
-
-### Rebuilding the datasets (`dataset_code/`)
-
-| Script | Output |
-|---|---|
-| `561/export_561.py` | `data/rebuilt_windows/traditional_ml_561/`: the 561 features recomputed at each window length (LogReg, SVM, RF) |
-| `checks/export_convgru.py` | `data/rebuilt_windows/convgru/`: raw windows filtered as in `Modelling_ConvGRU.ipynb` |
-| `export_convgru_causal.py` | `data/rebuilt_windows/convgru_causal/`: raw windows on the same signals and rows as the 561 features |
-| `561/test_561.py` | Unit and consistency tests for the feature code (14 checks) |
-| `561/validate_561.py` | Compares our 2.56 s features with the official `X_train.txt`, per feature (`561/REPORT.md`) |
-| `561/model_check_561.py` | Same model on official vs rebuilt 2.56 s features (macro-F1, default settings) |
-
-Run the exports in this order (the ConvGRU-causal export checks itself against the other two):
-`561/export_561.py` (about 1 min), then `checks/export_convgru.py`, then `export_convgru_causal.py`.
-Rerunning them reproduces the shared datasets exactly (checked 2026-11-29: every value in all 8 CSVs and all 24
-`.npz` files identical).
 
 ## How far to trust the rebuilt features
 
