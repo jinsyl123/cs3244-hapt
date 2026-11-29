@@ -20,7 +20,9 @@ mkdir -p "$OUT/source_code"
 git -C "$REPO" archive HEAD | tar -x -C "$OUT/source_code"
 rm -rf "$OUT/source_code/scripts"
 
-pandoc "$REPO/README.md" -o "$OUT/README.pdf"
+# xelatex + Unicode fonts: the README uses ├── trees and → arrows, which pdflatex and Helvetica cannot print
+pandoc "$REPO/README.md" -o "$OUT/README.pdf" --pdf-engine=xelatex \
+  -V mainfont="Arial Unicode MS" -V monofont=Menlo -V geometry:margin=2cm
 cp "$SOIW" "$OUT/"
 
 if [ "$WITH_DATA" = "--with-data" ]; then
