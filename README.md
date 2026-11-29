@@ -33,32 +33,6 @@ Run each notebook from its own folder. All data is already in [`data/`](data). T
 (`07_convgru/results/runs/`, 178 MB) is on Drive only: with it, the ConvGRU notebook runs in about a minute instead
 of retraining (about 2 h on a GPU).
 
-## Evaluation protocol
-
-- **Split:** the official HAPT split, 21 training and 9 test subjects.
-- **Model selection:** 5-fold cross-validation grouped by subject, on the training subjects only.
-- **Metric:** macro recall over the 12 classes (primary), with transition recall and per-class recall.
-- **Test set:** used once per final model, after all choices are fixed.
-- **Feature pruning:** redone inside each CV fold, except in `04_two_layer`, which uses the fixed 356-column list
-  (redoing it per fold changes macro recall by under 0.01 and flat LR still beats two-layer).
-
-## Results
-
-Test-set scores of each final model.
-
-| Model | Macro recall | Transition recall | Source |
-|---|---|---|---|
-| Logistic regression | | | `02_baselines/` |
-| SVM | | | `02_baselines/` |
-| Random forest | | | `02_baselines/` |
-| Best baseline + Viterbi | | | `03_viterbi/` |
-| Two-layer | | | `04_two_layer/` |
-| ConvGRU, 7.68 s (seed 0 · 3-seed ensemble) | 0.938 · 0.967 | 0.915 · 0.954 | `07_convgru/` |
-| ConvGRU, 7.68 s, traditional ML's rows and signals (seed 0 · ensemble) | 0.962 · 0.970 | 0.945 · 0.962 | `07_convgru/` |
-
-Window length is chosen on validation only (`06_window_tuning/`): for SVM + Viterbi, 5.12 s is best (nested-CV macro
-recall 0.9339 vs 0.9129 at 2.56 s).
-
 ## References
 
 - Reyes-Ortiz, J.-L., Oneto, L., Samà, A., Parra, X., Anguita, D. Transition-Aware Human Activity Recognition Using
