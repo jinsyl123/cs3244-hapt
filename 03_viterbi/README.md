@@ -21,4 +21,4 @@ Owner:
 
 ## Data
 
-(which files from `../data/` this folder uses: `raw/`, `processed/` or `rebuilt_windows/`)
+(which files from `../data/` this folder uses: `raw/`, `initial_processing/` or `rebuilt_windows/`)

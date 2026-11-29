@@ -1,8 +1,5 @@
-# Data: the folders and their READMEs are in git, the data files are not
-# (get them with data/get_hapt.sh, the Drive link, or the rebuild scripts; see data/README.md)
-data/raw/*
-data/processed/*
-!data/*/README.md
+# Data: data/raw/ (the UCI HAPT files) and data/initial_processing/ (the converted CSVs) are in git.
+# The rebuilt window-length datasets are not (Drive link, or the rebuild scripts; see data/README.md).
 data/rebuilt_windows/traditional_ml_561/
 data/rebuilt_windows/convgru/
 data/rebuilt_windows/convgru_causal/

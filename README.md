@@ -12,14 +12,14 @@ Folders follow the order of the presentation. Each folder is self-contained and 
 
 | Folder | Presentation section | What it shows |
 |---|---|---|
-| [`01_eda/`](01_eda) | EDA & preprocessing | Data splits, class imbalance, boxplots, PCA, manual feature pruning |
+| [`01_preprocessing_and_eda/`](01_preprocessing_and_eda) | Preprocessing & EDA | Data splits, class imbalance, boxplots, PCA, manual feature pruning |
 | [`02_baselines/`](02_baselines) | Baseline models & results | Logistic regression, SVM, random forest: tuning, macro and per-class metrics, error analysis |
 | [`03_viterbi/`](03_viterbi) | Viterbi smoothing | HMM smoothing over the best baseline's predictions, before/after per subject fold |
 | [`04_two_layer/`](04_two_layer) | Two-layer architecture | Gate (basic vs transition) + specialist, compared with the best baseline |
 | [`05_temporal_windows/`](05_temporal_windows) | Longer windows | Why look beyond 2.56 s, and the code that rebuilds the 561 features and raw windows at 1.28 / 2.56 / 5.12 / 7.68 s (written to `data/rebuilt_windows/`, which 06 and 07 train on) |
 | [`06_window_tuning/`](06_window_tuning) | Traditional ML, different window lengths | SVM trained and tuned at each window length; which length is best |
 | [`07_convgru/`](07_convgru) | Deep learning | ConvGRU (CNN → bidirectional GRU) on raw 7.68 s signal windows: tuning, controls at 2.56 / 5.12 s and on traditional ML's rows and signals, error analysis and explainability, trained weights |
-| [`data/`](data) | n/a | All data, in one place: `raw/` (HAPT), `processed/` (converted + pruned), `rebuilt_windows/` (window-length datasets). Files not stored in git |
+| [`data/`](data) | n/a | All data, in one place: `raw/` (HAPT), `initial_processing/` (`hapt_train.csv`, `hapt_test.csv`), `rebuilt_windows/` (window-length datasets). `raw/` and `initial_processing/` are in git |
 | [`scripts/`](scripts) | n/a | `make_submission_zip.sh` builds `PG-##.zip` from this repo |
 
 ## Setup
@@ -27,7 +27,7 @@ Folders follow the order of the presentation. Each folder is self-contained and 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-bash data/get_hapt.sh            # raw HAPT into data/raw/hapt/
+# data/raw/ and data/initial_processing/ are already in the repo (see data/README.md)
 ```
 
 All data lives under [`data/`](data) (see its README). The window-length datasets (about 950 MB) are not in git:
@@ -64,7 +64,7 @@ Test-set scores of each final model, copied from each folder's notebook.
 ## References
 
 - Reyes-Ortiz, J.-L., Oneto, L., Samà, A., Parra, X., Anguita, D. Transition-Aware Human Activity Recognition Using
-  Smartphones. *Neurocomputing* 171 (2016) 754-767. Data: UCI Machine Learning Repository, dataset 341.
+  Smartphones. *Neurocomputing* 171 (2016) 754-767. Data: UCI Machine Learning Repository, [dataset 341](https://archive.ics.uci.edu/dataset/341/smartphone+based+recognition+of+human+activities+and+postural+transitions).
 - (add the other works cited in the presentation)
 
 ## Team
@@ -80,7 +80,7 @@ PG-##.mp4                              ← presentation video, 15 min max
 PG-##.zip
 ├── README.pdf                         ← this README exported: narrates the zip, links to cited works
 ├── Statement_of_Independent_Work.pdf  ← see outline below
-└── source_code/                       ← this repo (01_eda … 07_convgru)
+└── source_code/                       ← this repo (01_preprocessing_and_eda … 07_convgru)
 ```
 
 TEAMMATES peer ratings are submitted separately on TEAMMATES, not in the zip.

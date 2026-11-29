@@ -1,4 +1,4 @@
-# EDA & preprocessing
+# Preprocessing & EDA
 
 Data splits, class imbalance, boxplots, PCA, manual feature pruning.
 
@@ -15,8 +15,8 @@ Owner:
 
 | File | What | Run |
 |---|---|---|
-| | | |
+| `convert_data.ipynb` | UCI txt files -> `data/initial_processing/hapt_train.csv`, `hapt_test.csv` | first, a few seconds |
 
 ## Data
 
-(which files from `../data/` this folder uses: `raw/`, `processed/` or `rebuilt_windows/`)
+Uses `../data/raw/hapt/` (the UCI files) and writes `../data/initial_processing/` (`hapt_train.csv`, `hapt_test.csv`).
