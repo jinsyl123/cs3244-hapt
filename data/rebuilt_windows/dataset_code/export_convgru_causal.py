@@ -2,7 +2,7 @@
 hapt561.signals), cut at the same windows (shift -1), with all 20 signals the 561 features are computed from.
 The model owner picks the channels.
 
-Run from temporal_windows/ or from this folder:  ~/cs3244-env/bin/python dataset_code/export_convgru_causal.py
+Run from the repo root (any folder works):  python data/rebuilt_windows/dataset_code/export_convgru_causal.py
 Output: data/rebuilt_windows/convgru_causal/nn_{W}s_{train_dense,train_anchors,test_anchors}.npz
   X (n, 20, W) float32, y, subject_id, fold, exp, centre, channels  (same keys as convgru/)
   channels 0-8 = body acc xyz, gravity xyz, gyro xyz: the same 9 signals as convgru/, so X[:, :9] is a drop-in.

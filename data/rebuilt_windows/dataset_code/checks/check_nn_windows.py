@@ -1,4 +1,4 @@
-"""Data checks for get_nn_windows (no models). Run from temporal_windows/:  python dataset_code/checks/check_nn_windows.py
+"""Data checks for get_nn_windows (no models). Run from the repo root (any folder works):  python data/rebuilt_windows/dataset_code/checks/check_nn_windows.py
 
 The dense-window labels and values are rebuilt independently of raw_windows.py: raw files and labels.txt re-read,
 filtering redone by hand.

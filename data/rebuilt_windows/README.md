@@ -104,7 +104,8 @@ Then the only differences between the two families are the model and its input (
 
 ### Rebuilding the datasets
 
-From the repo root (needs `data/raw/hapt/`, which is in the repo):
+Run each script with `python data/rebuilt_windows/<script>` from the repo root (any folder works; needs
+`data/raw/hapt/`, which is in the repo). Paths below are relative to this folder:
 
 | Script | Output |
 |---|---|
