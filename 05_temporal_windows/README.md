@@ -7,7 +7,7 @@ ConvGRU notebooks ([`../07_convgru/`](../07_convgru)).
 
 ## Setup
 
-1. Raw HAPT dataset (UCI dataset 341): from the repo root run `bash data/get_hapt.sh` (puts it in `data/raw/hapt/`).
+1. Raw HAPT dataset (UCI dataset 341): in `data/raw/hapt/`, already in the repo ([source](https://archive.ics.uci.edu/dataset/341/smartphone+based+recognition+of+human+activities+and+postural+transitions)).
    Rebuilt datasets: download them into `data/rebuilt_windows/`, or rebuild them (see the README there).
 2. `pip install -r requirements.txt` (repo root): numpy, pandas, scipy, scikit-learn, matplotlib.
 3. Run every command from this folder.

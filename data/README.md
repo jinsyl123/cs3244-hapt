@@ -1,6 +1,7 @@
 # Data
 
-All data used by the project.
+All data used by the project. The raw data is the HAPT dataset from the UCI Machine Learning Repository:
+<https://archive.ics.uci.edu/dataset/341/smartphone+based+recognition+of+human+activities+and+postural+transitions>
 
 | Folder | What | In git? |
 |---|---|---|

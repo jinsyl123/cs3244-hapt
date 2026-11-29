@@ -40,7 +40,7 @@ The prediction CSVs (`convgru384_*`, `run2_causal_*`, `run4_dense_5.12s_*`, `run
 
 ## Data
 
-- **Raw HAPT dataset (required):** `data/raw/hapt/`. From the repo root, run `bash data/get_hapt.sh`.
+- **Raw HAPT dataset (required):** `data/raw/hapt/`. It is in the repo.
 - **Shared code:** the windows, the 5 subject folds and `scores()` come from `../data/rebuilt_windows/dataset_code/` (`window_features.get_nn_windows`). The causal signals of runs 2 and 5 come from `dataset_code/561/hapt561.py`. Every window is built from the raw recordings, so the exported datasets aren't needed.
 - **Exported datasets (optional):** when the team's datasets are in `data/rebuilt_windows/` (from Drive), notebook 1 checks that its windows are identical to `convgru/` and `convgru_causal/` there (channels 0–8). They are, on every row.
 - **Run cache (optional):** copy `results/runs/` from the team Drive into `results/` to re-run notebook 1 without retraining. Re-running from the cache reproduces every number exactly. Retraining on a GPU isn't bit-exact (cuDNN), so expect differences of about the seed-to-seed spread, around 0.005 in run 1's CV macro recall.

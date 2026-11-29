@@ -2,5 +2,5 @@
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-HAPT = REPO / 'data/raw/hapt'                  # original HAPT dataset: bash data/get_hapt.sh
+HAPT = REPO / 'data/raw/hapt'                  # original HAPT dataset (UCI dataset 341), in the repo
 REBUILT = REPO / 'data/rebuilt_windows'   # our window-length datasets (written by the export scripts)

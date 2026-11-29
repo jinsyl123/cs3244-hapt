@@ -64,7 +64,7 @@ Test-set scores of each final model, copied from each folder's notebook.
 ## References
 
 - Reyes-Ortiz, J.-L., Oneto, L., Samà, A., Parra, X., Anguita, D. Transition-Aware Human Activity Recognition Using
-  Smartphones. *Neurocomputing* 171 (2016) 754-767. Data: UCI Machine Learning Repository, dataset 341.
+  Smartphones. *Neurocomputing* 171 (2016) 754-767. Data: UCI Machine Learning Repository, [dataset 341](https://archive.ics.uci.edu/dataset/341/smartphone+based+recognition+of+human+activities+and+postural+transitions).
 - (add the other works cited in the presentation)
 
 ## Team
