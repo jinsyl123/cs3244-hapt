@@ -40,9 +40,9 @@ The prediction CSVs (`convgru384_*`, `run2_causal_*`, `run4_dense_5.12s_*`, `run
 
 ## Data
 
-- **Raw HAPT dataset (required):** from the repo root, run `bash data/get_hapt.sh`. This is the same download as section 05. The notebooks find the data next to the shared code, in this folder, or in any folder above either.
-- **Shared code:** the windows, the 5 subject folds and `scores()` come from `../05_temporal_windows/dataset_code/` (`window_features.get_nn_windows`). The causal signals of runs 2 and 5 come from `dataset_code/561/hapt561.py`. Every window is built from the raw recordings, so the exported datasets aren't needed.
-- **Exported datasets (optional):** when the team's datasets are in `data/rebuilt_windows/` (from Drive), notebook 1 checks that its windows are identical to `datasets/convgru/` and `datasets/convgru_causal/` (channels 0–8). They are, on every row.
+- **Raw HAPT dataset (required):** from the repo root, run `bash data/get_hapt.sh 05_temporal_context/longer_windows`. This is the same download as section 05. The notebooks find the data next to the shared code, in this folder, or in any folder above either.
+- **Shared code:** the windows, the 5 subject folds and `scores()` come from `../05_temporal_context/longer_windows/dataset_code/` (`window_features.get_nn_windows`). The causal signals of runs 2 and 5 come from `dataset_code/561/hapt561.py`. Every window is built from the raw recordings, so the exported datasets aren't needed.
+- **Exported datasets (optional):** when the team's datasets are in `05_temporal_context/longer_windows/datasets/` (from Drive), notebook 1 checks that its windows are identical to `datasets/convgru/` and `datasets/convgru_causal/` (channels 0–8). They are, on every row.
 - **Run cache (optional):** copy `results/runs/` from the team Drive into `results/` to re-run notebook 1 without retraining. Re-running from the cache reproduces every number exactly. Retraining on a GPU isn't bit-exact (cuDNN), so expect differences of about the seed-to-seed spread, around 0.005 in run 1's CV macro recall.
 
 **Colab:** put the repo in Google Drive and set `COLAB_FOLDER` in each notebook's first code cell to this folder (default `MyDrive/cs3244-hapt/07_convgru`). Choose a GPU runtime and Run all. Set `CONVGRU_SMOKE=1` for a 10-minute pre-flight run of the training code.
@@ -96,5 +96,5 @@ prob = torch.softmax(net((torch.as_tensor(X) - mean) / std), 1)    # (3162, 12);
 - [x] Reports macro recall (primary), transition recall and per-class recall
 - [x] Hyperparameters were tuned, and the search grid is shown (notebook 1, section 4; `results/tuning_runs.csv`)
 - [x] Channels, window length, folds and context scoring stated in this README
-- [x] Dataset: windows built by `05_temporal_windows/dataset_code/`, identical to `datasets/convgru/` and `datasets/convgru_causal/`
+- [x] Dataset: windows built by `05_temporal_context/longer_windows/dataset_code/`, identical to `datasets/convgru/` and `datasets/convgru_causal/`
 - [x] Framework and version added to `requirements.txt` (torch ≥ 2.14)
