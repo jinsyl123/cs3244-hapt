@@ -88,14 +88,3 @@ X, y, subjects, meta = get_nn_windows(7.68, 'test')               # official tes
 net, mean, std = load_model('results/models/run1_final_seed0.pt')
 prob = torch.softmax(net((torch.as_tensor(X) - mean) / std), 1)    # (3162, 12); column k is class k+1 (raw_windows.NAMES[k])
 ```
-
-## Checklist
-
-- [x] Notebook runs top to bottom from this folder (Restart & Run All) with outputs saved
-- [x] Data paths are relative; data location stated above
-- [x] Model choices use 5-fold CV grouped by subject on the training subjects; the test set is scored once per final model
-- [x] Reports macro recall (primary), transition recall and per-class recall
-- [x] Hyperparameters were tuned, and the search grid is shown (notebook 1, section 4; `results/tuning_runs.csv`)
-- [x] Channels, window length, folds and context scoring stated in this README
-- [x] Dataset: windows built by `data/rebuilt_windows/dataset_code/`, identical to `data/rebuilt_windows/convgru/` and `convgru_causal/`
-- [x] Framework and version added to `requirements.txt` (torch ≥ 2.14)
