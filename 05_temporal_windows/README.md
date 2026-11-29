@@ -59,6 +59,23 @@ so window lengths are compared only against our own rebuilt 2.56 s, never agains
 - The gravity and gyro filters run over the whole recording, so every window carries some past context at every
   length: the experiment varies the window length, not the total information available.
 
+## Where the slide numbers come from
+
+Every number on the temporal-window slides, and the file on GitHub it comes from (validation = 5-fold CV by subject
+on the 21 training subjects).
+
+| Slide | Number | Source |
+|---|---|---|
+| Why Look Beyond 2.56 s? | Transition medians 2.6–4.7 s; 88% longer than 2.56 s | `Why_Longer_Windows.ipynb` §1 |
+| Why Look Beyond 2.56 s? | Mirror pairs: LogReg 72% (68 of 94), SVM 75% (67 of 89) | `Why_Longer_Windows.ipynb` §2 |
+| Longer Windows | Timeline of one Stand-to-Lie row at 1.28–7.68 s | `Why_Longer_Windows.ipynb` §3 |
+| Can We Trust the Rebuilt Data? | Macro recall 0.840 vs 0.851, transitions 0.740 vs 0.771; 463 of 561 features R² ≥ 0.9, 16 not reproduced | `Why_Longer_Windows.ipynb` §4 |
+| Key Findings | Window contents at 7.68 s: 55.2% own, 41.3% neighbours; 36% of transition windows mostly neighbours | `Why_Longer_Windows.ipynb` §3 (`context_shares`) |
+| Key Findings | 4.5% transition rows, 23–90 windows per class, 21 + 9 people | `../data/rebuilt_windows/traditional_ml_561/` |
+
+The other numbers on the Key Findings and Conclusion slides come from 06 and 07; all of them, with sources, are
+listed in [`../08_summary/README.md`](../08_summary/README.md).
+
 ## Data citation
 
 Reyes-Ortiz, J.-L., Oneto, L., Samà, A., Parra, X., Anguita, D. Transition-Aware Human Activity Recognition Using
