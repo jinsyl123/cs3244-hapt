@@ -1,8 +1,8 @@
 # Temporal context: does a longer window help?
 
 Code, data and evidence for the window-length experiments (1.28 / 2.56 / 5.12 / 7.68 s).
-The results of the experiments themselves are in the window-tuning notebook ([`../window_tuning/`](../window_tuning), SVM)
-and the ConvGRU notebook ([`../../06_convgru/`](../../06_convgru)), which load the data in `datasets/`.
+The results of the experiments themselves are in the window-tuning notebook ([`../../06_window_tuning/`](../../06_window_tuning), SVM)
+and the ConvGRU notebook ([`../../07_convgru/`](../../07_convgru)), which load the data in `datasets/`.
 
 ## Setup
 

@@ -6,6 +6,6 @@ Does giving the model more than one 2.56 s window help with the short transition
 |---|---|
 | [`neighbour_features/`](neighbour_features) | Add the features of the adjacent windows to each row |
 | [`longer_windows/`](longer_windows) | Rebuild the 561 features at 1.28 / 2.56 / 5.12 / 7.68 s: datasets, code, and evidence that the rebuild can be trusted |
-| [`window_tuning/`](window_tuning) | Which window length gives the best SVM? Uses the datasets from `longer_windows/` |
 
-The ConvGRU on the same window lengths is in [`../06_convgru/`](../06_convgru).
+The models trained on the longer-window datasets are in [`../06_window_tuning/`](../06_window_tuning) (SVM) and
+[`../07_convgru/`](../07_convgru) (ConvGRU).

@@ -17,8 +17,9 @@ Folders follow the order of the presentation. Each folder is self-contained and 
 | [`02_baselines/`](02_baselines) | Baseline models & results | Logistic regression, SVM, random forest: tuning, macro and per-class metrics, error analysis |
 | [`03_viterbi/`](03_viterbi) | Viterbi smoothing | HMM smoothing over the best baseline's predictions, before/after per subject fold |
 | [`04_two_layer/`](04_two_layer) | Two-layer architecture | Gate (basic vs transition) + specialist, compared with the best baseline |
-| [`05_temporal_context/`](05_temporal_context) | Temporal context | `neighbour_features/`: features from adjacent windows. `longer_windows/`: the 561 features rebuilt at 1.28 / 2.56 / 5.12 / 7.68 s. `window_tuning/`: SVM results per window length |
-| [`06_convgru/`](06_convgru) | Deep learning | ConvGRU on raw signal windows, tuning and explainability |
+| [`05_temporal_context/`](05_temporal_context) | Temporal context | `neighbour_features/`: features from adjacent windows. `longer_windows/`: the 561 features rebuilt at 1.28 / 2.56 / 5.12 / 7.68 s (the datasets that 06 and 07 train on) |
+| [`06_window_tuning/`](06_window_tuning) | Traditional ML, different window lengths | SVM trained and tuned at each window length; which length is best |
+| [`07_convgru/`](07_convgru) | Deep learning | ConvGRU on raw signal windows at the best window length, tuning and explainability |
 | [`data/`](data) | n/a | Download script for the raw HAPT dataset (not stored in git) |
 | [`scripts/`](scripts) | n/a | `make_submission_zip.sh` builds `PG-##.zip` from this repo |
 
@@ -54,8 +55,8 @@ Test-set scores of each final model, copied from each folder's notebook.
 | Random forest | | | `02_baselines/` |
 | Best baseline + Viterbi | | | `03_viterbi/` |
 | Two-layer | | | `04_two_layer/` |
-| Best window length (SVM) | | | `05_temporal_context/window_tuning/` |
-| ConvGRU | | | `06_convgru/` |
+| Best window length (SVM) | | | `06_window_tuning/` |
+| ConvGRU | | | `07_convgru/` |
 
 ## References
 
