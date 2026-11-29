@@ -16,11 +16,11 @@ Owner:
 
 | File | What | Run |
 |---|---|---|
-| `LogReg.ipynb` | Logistic regression: baseline, all 561 vs pruned columns, C tuned with nested CV, final model, test set, error analysis | |
-| `SVM.ipynb` | SVM: RBF vs linear, all 561 vs pruned vs PCA, C and gamma tuned with nested CV, final model, test set, error analysis | |
+| `LogReg.ipynb` | Logistic regression: baseline, all 561 vs pruned columns, C tuned with nested CV, final model, error analysis on the validation folds | |
+| `SVM.ipynb` | SVM: RBF vs linear, all 561 vs pruned vs PCA, C and gamma tuned with nested CV, final model, error analysis on the validation folds | |
 
 ## Data
 
-`../data/initial_processing/hapt_train.csv` and `hapt_test.csv`. The manual pruning (`01_preprocessing_and_eda/Manual_Pruning.ipynb`)
+`../data/initial_processing/hapt_train.csv` (the test set is not used here). The manual pruning (`01_preprocessing_and_eda/Manual_Pruning.ipynb`)
 runs inside each CV fold as the first step of each model, so every fold chooses its columns from its own training
 subjects. On all 21 training subjects it keeps the same 356 columns as `../data/pruned/keep_cols.csv`.
