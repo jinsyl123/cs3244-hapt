@@ -1,0 +1,206 @@
+feature,reason
+tBodyAccMag-SMA-1,1 exact copies
+tGravityAccMag-Mean-1,1 exact copies
+tGravityAccMag-STD-1,1 exact copies
+tGravityAccMag-Mad-1,1 exact copies
+tGravityAccMag-Max-1,1 exact copies
+tGravityAccMag-Min-1,1 exact copies
+tGravityAccMag-SMA-1,1 exact copies
+tGravityAccMag-Energy-1,1 exact copies
+tGravityAccMag-IQR-1,1 exact copies
+tGravityAccMag-ropy-1,1 exact copies
+tGravityAccMag-ARCoeff-1,1 exact copies
+tGravityAccMag-ARCoeff-2,1 exact copies
+tGravityAccMag-ARCoeff-3,1 exact copies
+tGravityAccMag-ARCoeff-4,1 exact copies
+tBodyAccJerkMag-SMA-1,1 exact copies
+tBodyGyroMag-SMA-1,1 exact copies
+tBodyGyroJerkMag-SMA-1,1 exact copies
+fBodyAccMag-SMA-1,1 exact copies
+fBodyAccJerkMag-SMA-1,1 exact copies
+fBodyGyroMag-SMA-1,1 exact copies
+fBodyGyroJerkMag-SMA-1,1 exact copies
+fBodyAcc-BandsEnergyOld-9,2 derived band energies
+fBodyAcc-BandsEnergyOld-10,2 derived band energies
+fBodyAcc-BandsEnergyOld-11,2 derived band energies
+fBodyAcc-BandsEnergyOld-12,2 derived band energies
+fBodyAcc-BandsEnergyOld-13,2 derived band energies
+fBodyAcc-BandsEnergyOld-14,2 derived band energies
+fBodyAcc-BandsEnergyOld-23,2 derived band energies
+fBodyAcc-BandsEnergyOld-24,2 derived band energies
+fBodyAcc-BandsEnergyOld-25,2 derived band energies
+fBodyAcc-BandsEnergyOld-26,2 derived band energies
+fBodyAcc-BandsEnergyOld-27,2 derived band energies
+fBodyAcc-BandsEnergyOld-28,2 derived band energies
+fBodyAcc-BandsEnergyOld-37,2 derived band energies
+fBodyAcc-BandsEnergyOld-38,2 derived band energies
+fBodyAcc-BandsEnergyOld-39,2 derived band energies
+fBodyAcc-BandsEnergyOld-40,2 derived band energies
+fBodyAcc-BandsEnergyOld-41,2 derived band energies
+fBodyAcc-BandsEnergyOld-42,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-9,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-10,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-11,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-12,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-13,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-14,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-23,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-24,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-25,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-26,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-27,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-28,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-37,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-38,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-39,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-40,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-41,2 derived band energies
+fBodyAccJerk-BandsEnergyOld-42,2 derived band energies
+fBodyGyro-BandsEnergyOld-9,2 derived band energies
+fBodyGyro-BandsEnergyOld-10,2 derived band energies
+fBodyGyro-BandsEnergyOld-11,2 derived band energies
+fBodyGyro-BandsEnergyOld-12,2 derived band energies
+fBodyGyro-BandsEnergyOld-13,2 derived band energies
+fBodyGyro-BandsEnergyOld-14,2 derived band energies
+fBodyGyro-BandsEnergyOld-23,2 derived band energies
+fBodyGyro-BandsEnergyOld-24,2 derived band energies
+fBodyGyro-BandsEnergyOld-25,2 derived band energies
+fBodyGyro-BandsEnergyOld-26,2 derived band energies
+fBodyGyro-BandsEnergyOld-27,2 derived band energies
+fBodyGyro-BandsEnergyOld-28,2 derived band energies
+fBodyGyro-BandsEnergyOld-37,2 derived band energies
+fBodyGyro-BandsEnergyOld-38,2 derived band energies
+fBodyGyro-BandsEnergyOld-39,2 derived band energies
+fBodyGyro-BandsEnergyOld-40,2 derived band energies
+fBodyGyro-BandsEnergyOld-41,2 derived band energies
+fBodyGyro-BandsEnergyOld-42,2 derived band energies
+tBodyAcc-AngleWRTGravity-1,3 weak non-axis angles
+tBodyAccJerk-AngleWRTGravity-1,3 weak non-axis angles
+tBodyGyro-AngleWRTGravity-1,3 weak non-axis angles
+tBodyGyroJerk-AngleWRTGravity-1,3 weak non-axis angles
+fBodyAcc-MaxInds-1,4 MaxInds
+fBodyAcc-MaxInds-2,4 MaxInds
+fBodyAcc-MaxInds-3,4 MaxInds
+fBodyAccJerk-MaxInds-1,4 MaxInds
+fBodyAccJerk-MaxInds-2,4 MaxInds
+fBodyAccJerk-MaxInds-3,4 MaxInds
+fBodyGyro-MaxInds-1,4 MaxInds
+fBodyGyro-MaxInds-2,4 MaxInds
+fBodyGyro-MaxInds-3,4 MaxInds
+fBodyAccMag-MaxInds-1,4 MaxInds
+fBodyAccJerkMag-MaxInds-1,4 MaxInds
+fBodyGyroMag-MaxInds-1,4 MaxInds
+fBodyGyroJerkMag-MaxInds-1,4 MaxInds
+tGravityAcc-Min-1,5 near-copies
+tGravityAcc-Energy-1,5 near-copies
+tXAxisAcc-AngleWRTGravity-1,5 near-copies
+fBodyAcc-Mean-1,5 near-copies
+fBodyAcc-STD-1,5 near-copies
+tBodyAcc-Mad-1,5 near-copies
+tBodyAcc-SMA-1,5 near-copies
+tBodyAccJerk-SMA-1,5 near-copies
+tBodyAccJerkMag-Mad-1,5 near-copies
+fBodyAccJerk-SMA-1,5 near-copies
+tBodyAccJerk-Mad-1,5 near-copies
+fBodyAccJerk-Mean-1,5 near-copies
+tBodyAccJerkMag-IQR-1,5 near-copies
+fBodyAccJerk-STD-1,5 near-copies
+tBodyAccJerkMag-STD-1,5 near-copies
+fBodyAccJerk-Mad-1,5 near-copies
+fBodyAccMag-Mad-1,5 near-copies
+fBodyAcc-Mean-2,5 near-copies
+fBodyAccJerkMag-Mean-1,5 near-copies
+tBodyAccJerk-STD-2,5 near-copies
+fBodyAccJerk-Mean-2,5 near-copies
+fBodyAccJerkMag-Mad-1,5 near-copies
+fBodyAccJerk-Mad-2,5 near-copies
+fBodyAccJerk-STD-2,5 near-copies
+tBodyAcc-STD-2,5 near-copies
+tBodyGyro-SMA-1,5 near-copies
+tBodyAccJerk-IQR-2,5 near-copies
+fBodyAccJerk-IQR-1,5 near-copies
+fBodyAcc-STD-2,5 near-copies
+tBodyAcc-IQR-1,5 near-copies
+tBodyAccMag-Mad-1,5 near-copies
+fBodyAccMag-STD-1,5 near-copies
+fBodyAccJerkMag-Max-1,5 near-copies
+fBodyGyro-Mad-3,5 near-copies
+tBodyGyroJerk-IQR-3,5 near-copies
+tBodyGyroJerk-STD-3,5 near-copies
+fBodyGyro-Mad-1,5 near-copies
+tBodyGyroJerk-STD-1,5 near-copies
+tBodyGyroJerk-IQR-1,5 near-copies
+fBodyAcc-Mean-3,5 near-copies
+tBodyGyroJerkMag-Mean-1,5 near-copies
+tBodyGyro-Mad-3,5 near-copies
+tBodyGyro-STD-1,5 near-copies
+fBodyGyro-STD-3,5 near-copies
+tBodyAcc-STD-3,5 near-copies
+tBodyAccJerk-Mad-3,5 near-copies
+tBodyAccJerk-STD-3,5 near-copies
+tGravityAcc-Mean-2,5 near-copies
+tBodyAcc-Mad-3,5 near-copies
+fBodyAccJerk-Mad-3,5 near-copies
+tBodyGyro-IQR-1,5 near-copies
+fBodyAcc-BandsEnergyOld-1,5 near-copies
+fBodyGyro-STD-1,5 near-copies
+fBodyAccJerk-STD-3,5 near-copies
+fBodyAccJerk-IQR-3,5 near-copies
+tBodyGyroMag-STD-1,5 near-copies
+tYAxisAcc-AngleWRTGravity-1,5 near-copies
+tBodyGyroJerkMag-IQR-1,5 near-copies
+tBodyGyro-STD-2,5 near-copies
+tBodyGyro-IQR-2,5 near-copies
+fBodyGyro-Mad-2,5 near-copies
+fBodyGyroMag-STD-1,5 near-copies
+fBodyGyro-STD-2,5 near-copies
+fBodyAccJerk-Energy-1,5 near-copies
+fBodyAccJerkMag-Energy-1,5 near-copies
+fBodyGyroJerkMag-Mean-1,5 near-copies
+fBodyGyro-Max-1,5 near-copies
+fBodyAccJerk-Energy-2,5 near-copies
+tBodyGyroJerkMag-STD-1,5 near-copies
+tBodyGyroJerk-IQR-2,5 near-copies
+fBodyGyroJerkMag-Mad-1,5 near-copies
+tBodyGyroJerk-Mad-2,5 near-copies
+fBodyGyroJerkMag-STD-1,5 near-copies
+tBodyGyroJerk-STD-2,5 near-copies
+fBodyGyroJerkMag-Max-1,5 near-copies
+tGravityAcc-Mad-1,5 near-copies
+tBodyGyroJerk-Max-2,5 near-copies
+tGravityAcc-IQR-1,5 near-copies
+fBodyAccJerk-BandsEnergyOld-16,5 near-copies
+tGravityAcc-Mad-2,5 near-copies
+tZAxisAcc-AngleWRTGravity-1,5 near-copies
+tGravityAcc-IQR-2,5 near-copies
+fBodyAccJerk-Energy-3,5 near-copies
+tGravityAcc-Mad-3,5 near-copies
+tBodyGyro-ARCoeff-9,5 near-copies
+fBodyGyro-BandsEnergyOld-29,5 near-copies
+fBodyGyro-BandsEnergyOld-1,5 near-copies
+tGravityAcc-IQR-3,5 near-copies
+tBodyAcc-ARCoeff-9,5 near-copies
+tBodyAcc-ARCoeff-5,5 near-copies
+tBodyAccMag-ARCoeff-1,5 near-copies
+tGravityAcc-ARCoeff-3,5 near-copies
+fBodyGyroJerkMag-Energy-1,5 near-copies
+tGravityAcc-ARCoeff-2,5 near-copies
+tBodyGyroJerk-ARCoeff-1,5 near-copies
+tBodyGyroJerk-Energy-2,5 near-copies
+fBodyAcc-Kurtosis-1_297,5 near-copies
+tGravityAcc-ARCoeff-10,5 near-copies
+tGravityAcc-ARCoeff-6,5 near-copies
+tGravityAcc-ARCoeff-11,5 near-copies
+fBodyAccJerkMag-Kurtosis-1,5 near-copies
+tGravityAcc-ARCoeff-12,5 near-copies
+tGravityAcc-ARCoeff-7,5 near-copies
+fBodyAccMag-Skewness-1,5 near-copies
+fBodyAcc-Skewness-1_298,5 near-copies
+tBodyGyro-ARCoeff-5,5 near-copies
+fBodyGyro-Kurtosis-1_459,5 near-copies
+fBodyAcc-Kurtosis-1_301,5 near-copies
+fBodyGyro-Kurtosis-1_457,5 near-copies
+tBodyGyroMag-ARCoeff-2,5 near-copies
+fBodyGyroMag-Kurtosis-1,5 near-copies
+fBodyGyroJerkMag-Kurtosis-1,5 near-copies
+fBodyGyro-Kurtosis-1_455,5 near-copies
