@@ -22,5 +22,11 @@ Owner:
 
 - `../data/rebuilt_windows/traditional_ml_561/` (in git): the 561 features at each window length
 - `../data/initial_processing/hapt_train.csv` (column names only) and `../data/raw/hapt/RawData/labels.txt`
-- `../data/rebuilt_windows/convgru_causal/nn_7.68s_train_anchors.npz` (raw signals for the §4 plots only): **not in git**,
-  get it from the Drive link or rebuild it with `../data/rebuilt_windows/dataset_code/`
+- `../data/rebuilt_windows/convgru_causal/nn_7.68s_train_anchors.npz` (in git): raw signals for the §4 plots only
+- `Results/window_tuning/nested.pkl` (in git, 3.5 MB): the nested-CV results behind the saved outputs. The notebook loads it,
+  so a run from a fresh clone takes about 30 s and reproduces every saved output. Set `RECOMPUTE = True` in the setup cell
+  to redo the nested CV instead.
+
+Validation only: the test set is not used (only the final model, ConvGRU, is scored on it).
+
+Run on Python 3.13.13, numpy 2.5.2, pandas 3.0.5, scikit-learn 1.9.0.

@@ -16,6 +16,8 @@ data/*.zip
 !07_convgru/results/timelines_run1.npz
 !data/rebuilt_windows/convgru/*.npz
 !data/rebuilt_windows/convgru_causal/*.npz
+# 06_window_tuning: the nested-CV cache (3.5 MB) behind the saved outputs; without it the notebook reruns the nested CV.
+!06_window_tuning/Results/window_tuning/nested.pkl
 07_convgru/results_smoke/
 
 # Submission build output and private files (student IDs)
