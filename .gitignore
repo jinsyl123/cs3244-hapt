@@ -1,5 +1,5 @@
-# Data: never in git (download with data/get_hapt.sh, or from the Drive link in README.md)
-data/hapt/
+# Data: raw HAPT (data/raw/) and the initial-processing CSVs (data/initial_processing/) are in git.
+# The download zip, copies next to code, and the built window-length datasets are not.
 **/smartphone+based+recognition+of+human+activities+and+postural+transitions/
 *.zip
 **/datasets/
