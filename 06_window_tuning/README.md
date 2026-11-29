@@ -16,8 +16,11 @@ Owner:
 
 | File | What | Run |
 |---|---|---|
-| | | |
+| `Window_Tuning_SVM.ipynb` | SVM trained and tuned (nested CV) at each window length, 1.28 / 2.56 / 5.12 / 7.68 s; which length is best | |
 
 ## Data
 
-(which files from `../data/` this folder uses: `raw/`, `initial_processing/` or `rebuilt_windows/`)
+- `../data/rebuilt_windows/traditional_ml_561/` (in git): the 561 features at each window length
+- `../data/initial_processing/hapt_train.csv` (column names only) and `../data/raw/hapt/RawData/labels.txt`
+- `../data/rebuilt_windows/convgru_causal/nn_7.68s_train_anchors.npz` (raw signals for the §4 plots only): **not in git**,
+  get it from the Drive link or rebuild it with `../data/rebuilt_windows/dataset_code/`

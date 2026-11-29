@@ -17,8 +17,8 @@ Owner:
 
 | File | What | Run |
 |---|---|---|
-| | | |
+| `viterbi_svm_final.ipynb` | Viterbi / HMM smoothing over the final SVM's per-window probabilities: decoders tuned with nested CV, before/after per fold, test set | |
 
 ## Data
 
-(which files from `../data/` this folder uses: `raw/`, `initial_processing/` or `rebuilt_windows/`)
+`../data/initial_processing/hapt_train.csv` and `hapt_test.csv` (rows in time order within each subject).
