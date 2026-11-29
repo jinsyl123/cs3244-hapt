@@ -9,5 +9,5 @@ Logistic regression, SVM and random forest on the official features: tuning with
 | [`RF.ipynb`](RF.ipynb) | Random forest on the 356 pruned columns: random search over 36 settings (nested CV, then 5-fold CV), final settings checked with 500 trees and 3 seeds, error analysis on the validation folds | [`hapt_train_pruned.csv`](../data/pruned/hapt_train_pruned.csv) |
 
 The pruning from [`Manual_Pruning.ipynb`](../01_preprocessing_and_eda/Manual_Pruning.ipynb) is redone inside each CV fold
-in `LogReg` and `SVM`. `RF` uses the fixed 356 columns chosen on all 21 training subjects (see Feature pruning in the
-main README).
+in `LogReg` and `SVM`. `RF` uses the fixed 356 columns chosen on all 21 training subjects, so its CV scores are slightly
+optimistic (the validation subjects' labels helped pick the columns).
