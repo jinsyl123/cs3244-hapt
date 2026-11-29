@@ -2,6 +2,31 @@
 
 A 1D CNN followed by a bidirectional GRU, on raw signal windows. It classifies the 12 HAPT classes (6 basic activities and 6 postural transitions) from the raw accelerometer and gyroscope signals. Each official 2.56 s row is seen with 7.68 s of context, centred on it. Includes tuning, controls, error analysis and explainability, plus the trained weights.
 
+## Architecture
+
+The final setting, used by every run in the results table. Shapes are channels × time steps for a 7.68 s window; at 2.56 and 5.12 s only the number of time steps changes (32 and 64 after the CNN). The GRU runs over the time steps of one window only, never across windows, so the scripted activity order can't leak in. 109,836 parameters in total.
+
+```mermaid
+flowchart TD
+    W["<b>Input window</b><br/>9 channels × 384 samples: 7.68 s at 50 Hz, centred on one official 2.56 s row<br/>body acceleration xyz · gravity xyz · gyroscope xyz"]
+    A["<b>Augmentation</b><br/>3-D rotation up to 15° · amplitude × U(0.9, 1.1) · time-warp × U(0.85, 1.15)"]
+    N["<b>Standardise</b> each channel<br/>mean and std of the fitting windows only"]
+    subgraph CNN["CNN: local motion patterns · 58,368 parameters"]
+        C1["Conv1d 9 → 32, kernel 9 · BatchNorm · ReLU · MaxPool 2<br/>32 × 192"]
+        C2["Conv1d 32 → 64, kernel 9 · BatchNorm · ReLU · MaxPool 2<br/>64 × 96"]
+        C3["Conv1d 64 → 64, kernel 9 · BatchNorm · ReLU<br/>64 × 96"]
+    end
+    subgraph RNN["BiGRU: the order of events inside the window · 49,920 parameters"]
+        G["Bidirectional GRU, 64 units per direction, 1 layer<br/>96 time steps × 128"]
+        M["Mean over the 96 time steps<br/>128"]
+    end
+    H["Dropout 0.5 · Linear 128 → 12<br/>1,548 parameters"]
+    O["<b>12 class scores</b> → softmax<br/>6 basic activities + 6 postural transitions"]
+    W -->|training batches| A --> N
+    W -->|validation and test| N
+    N --> C1 --> C2 --> C3 --> G --> M --> H --> O
+```
+
 ## Results
 
 Team metric: **macro recall** over the 12 classes. **CV** means 5-fold cross-validation by subject on the 21 training subjects (the team's fixed folds), scored out of fold. **Test** means the 9 test subjects (3,162 official rows), scored once with models retrained on all 21 training subjects. "Seed 0" is the single-seed number; "ensemble" averages 3 seeds.
